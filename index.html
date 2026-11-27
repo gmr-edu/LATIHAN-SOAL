@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Soal Kelas V - SD Islam Hidayatullah</title>
+  <style>
+    :root {
+      --primary: #1b6b46;
+      --primary-dark: #124930;
+      --secondary: #f39c12;
+      --bg: #f0f4f2;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #d9e2ec;
+      --correct: #d4edda;
+      --correct-border: #28a745;
+      --wrong: #f8d7da;
+      --wrong-border: #dc3545;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* --- HALAMAN LOGIN --- */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge-kelas {
+      display: inline-block;
+      background: #e6f4ed;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .login-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    .login-header p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.2s;
+      background: #f9fbfa;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .pass-wrap {
+      position: relative;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .error-msg {
+      display: none;
+      background: #fde8e8;
+      color: #c81e1e;
+      border: 1px solid #f8b4b4;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(27, 107, 70, 0.3);
+      transition: background 0.2s;
+    }
+
+    .btn-login:active {
+      transform: scale(0.99);
+      background: var(--primary-dark);
+    }
+
+    /* --- HALAMAN KUIS (MOBILE FRIENDLY) --- */
+    #appScreen {
+      display: none;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.25;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 14px auto;
+      padding: 0 12px 70px;
+    }
+
+    .mapel-selector-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .mapel-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .tabs::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .tabs::-webkit-scrollbar-thumb {
+      background: #cbd5e0;
+      border-radius: 4px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1.5px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-info h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .quiz-info span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn-action {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-shuffle {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      padding: 15px 24px;
+      width: 100%;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(27, 107, 70, 0.25);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .q-num {
+      background: var(--primary);
+      color: white;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .arab {
+      font-family: 'Traditional Arabic', 'Scheherazade New', 'Amiri', serif;
+      font-size: 1.45rem;
+      direction: rtl;
+      display: inline-block;
+      background: #f9fbfa;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-right: 4px solid var(--primary);
+      margin: 4px 0;
+      line-height: 1.8;
+    }
+
+    .arab-opt {
+      font-family: 'Traditional Arabic', 'Scheherazade New', 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      background: #ffffff;
+    }
+
+    .option-label:active {
+      background: #eef7f2;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      transform: scale(1.2);
+      flex-shrink: 0;
+    }
+
+    .option-label.correct-ans {
+      background: var(--correct) !important;
+      border-color: var(--correct-border) !important;
+      font-weight: 700;
+    }
+
+    .option-label.wrong-ans {
+      background: var(--wrong) !important;
+      border-color: var(--wrong-border) !important;
+    }
+
+    .result-box {
+      display: none;
+      background: white;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .score-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-weight: 800;
+    }
+
+    .score-circle .val {
+      font-size: 1.85rem;
+      line-height: 1;
+    }
+
+    .score-circle .lbl {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    .student-tag {
+      background: #f0f7f4;
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 1. LAYAR LOGIN ==================== -->
+<div id="loginScreen" class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <span class="badge-kelas">LATIHAN SOAL • KELAS V</span>
+      <h1>Latihan Soal Online Siswa</h1>
+      <p>Silakan masukkan Nama Sekolah, Nama Siswa, dan Password untuk memulai latihan soal.</p>
+    </div>
+
+    <div id="loginError" class="error-msg"></div>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="schoolInput">Nama Sekolah</label>
+        <input
+          type="text"
+          id="schoolInput"
+          class="form-control"
+          placeholder="Contoh: SD Islam Hidayatullah Taman Hudaya Martapura"
+          value="SD ISLAM HIDAYATULLAH TAMAN HUDAYA MARTAPURA"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="studentNameInput">Nama Lengkap Siswa</label>
+        <input
+          type="text"
+          id="studentNameInput"
+          class="form-control"
+          placeholder="Ketik nama lengkap kamu..."
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="passwordInput">Password Kelas</label>
+        <div class="pass-wrap">
+          <input
+            type="password"
+            id="passwordInput"
+            class="form-control"
+            placeholder="Masukkan password..."
+            required
+          />
+          <button type="button" class="toggle-pass" onclick="togglePassword()">Lihat</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login">MULAI LATIHAN SOAL 🚀</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== 2. LAYAR APLIKASI KUIS ==================== -->
+<div id="appScreen">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 id="headerSchoolTitle">SD ISLAM HIDAYATULLAH TAMAN HUDAYA</h1>
+        <p id="headerStudentInfo">Latihan Soal Kelas V</p>
+      </div>
+      <button class="btn-logout" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Pilih Mata Pelajaran -->
+    <div class="mapel-selector-box">
+      <span class="mapel-label">📚 Geser & Pilih Mata Pelajaran (11 Mapel @ 40 Soal):</span>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="selectQuiz('seni5', this)">1. Seni Rupa</button>
+        <button class="tab-btn" onclick="selectQuiz('pai5', this)">2. PAI</button>
+        <button class="tab-btn" onclick="selectQuiz('pjok5', this)">3. PJOK</button>
+        <button class="tab-btn" onclick="selectQuiz('pancasila5', this)">4. Pend. Pancasila</button>
+        <button class="tab-btn" onclick="selectQuiz('ipas5', this)">5. IPAS</button>
+        <button class="tab-btn" onclick="selectQuiz('bindo5', this)">6. B. Indonesia</button>
+        <button class="tab-btn" onclick="selectQuiz('bta5', this)">7. Mulok BTA</button>
+        <button class="tab-btn" onclick="selectQuiz('barab5', this)">8. Bahasa Arab</button>
+        <button class="tab-btn" onclick="selectQuiz('bing5', this)">9. Bahasa Inggris</button>
+        <button class="tab-btn" onclick="selectQuiz('banjar5', this)">10. Budaya Banjar</button>
+        <button class="tab-btn" onclick="selectQuiz('nahwu5', this)">11. Nahwu Sharaf</button>
+      </div>
+    </div>
+
+    <!-- Kotak Hasil Skor -->
+    <div id="resultBox" class="result-box">
+      <div class="student-tag" id="resultStudentTag">Nama Siswa</div>
+      <div class="score-circle">
+        <span class="val" id="scoreVal">0</span>
+        <span class="lbl">NILAI</span>
+      </div>
+      <h3 id="scoreText" style="margin: 4px 0;">Hasil Latihan Soal</h3>
+      <p id="scoreDetail" style="margin: 0 0 12px; color: var(--muted); font-size: 0.9rem;"></p>
+      <button class="btn-action btn-shuffle" onclick="reshuffleCurrent()">🔄 Acak Ulang & Kerjakan Lagi</button>
+    </div>
+
+    <!-- Toolbar Info Soal -->
+    <div class="toolbar">
+      <div class="quiz-info">
+        <h2 id="quizTitle">Latihan Soal Seni Rupa — Kelas V</h2>
+        <span id="quizSubtitle">40 Soal Pilihan Ganda • Urutan Soal & Opsi Diacak</span>
+      </div>
+      <button class="btn-action btn-shuffle" onclick="reshuffleCurrent()">🔀 Acak Soal</button>
+    </div>
+
+    <!-- Daftar Soal -->
+    <form id="quizForm">
+      <div id="questionsContainer"></div>
+      <button type="button" class="btn-action btn-submit" onclick="gradeQuiz()">✅ Selesai & Cek Nilai</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* --- LOGIKA LOGIN --- */
+const VALID_SCHOOL = "sd islam hidayatullah taman hudaya martapura";
+const VALID_PASSWORD = "kelas 5 ok";
+let studentName = "";
+let schoolNameDisplay = "";
+
+function togglePassword() {
+  const input = document.getElementById("passwordInput");
+  const btn = document.querySelector(".toggle-pass");
+  if (input.type === "password") {
+    input.type = "text";
+    btn.textContent = "Sembunyi";
+  } else {
+    input.type = "password";
+    btn.textContent = "Lihat";
+  }
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const schoolVal = document.getElementById("schoolInput").value.trim();
+  const nameVal = document.getElementById("studentNameInput").value.trim();
+  const passVal = document.getElementById("passwordInput").value.trim();
+  const errEl = document.getElementById("loginError");
+
+  // Validasi nama sekolah (tidak peka huruf besar/kecil)
+  const normalizedSchool = schoolVal.toLowerCase().replace(/\s+/g, " ");
+  if (!normalizedSchool.includes("hidayatullah") || normalizedSchool !== VALID_SCHOOL) {
+    errEl.textContent = "⚠️ Nama sekolah tidak sesuai! Gunakan: SD ISLAM HIDAYATULLAH TAMAN HUDAYA MARTAPURA";
+    errEl.style.display = "block";
+    return;
+  }
+
+  // Validasi password: "kelas 5 ok"
+  if (passVal !== VALID_PASSWORD) {
+    errEl.textContent = "⚠️ Password salah! Ketik: kelas 5 ok";
+    errEl.style.display = "block";
+    return;
+  }
+
+  errEl.style.display = "none";
+  studentName = nameVal;
+  schoolNameDisplay = schoolVal.toUpperCase();
+
+  document.getElementById("headerSchoolTitle").textContent = schoolNameDisplay;
+  document.getElementById("headerStudentInfo").textContent = `Siswa: ${studentName} • Latihan Soal Kelas V`;
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appScreen").style.display = "block";
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function logout() {
+  document.getElementById("passwordInput").value = "";
+  document.getElementById("appScreen").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+}
+
+/* --- DATABASE 11 MAPEL KELAS V (MASING-MASING 40 SOAL) --- */
+const quizDatabase = {
+  seni5: {
+    title: "Latihan Soal Seni Rupa — Kelas V",
+    questions: [
+      { q: "Unsur seni rupa yang paling sederhana dan menjadi dasar terbentuknya garis adalah ....", options: ["titik", "warna", "ruang", "tekstur"], ans: 0 },
+      { q: "Gabungan beberapa titik yang memanjang disebut ....", options: ["garis", "bidang", "warna", "bentuk"], ans: 0 },
+      { q: "Unsur seni rupa yang merupakan perkembangan dari bentuk adalah ....", options: ["ruang", "garis", "tekstur", "bidang"], ans: 0 },
+      { q: "Warna merah, kuning, dan biru termasuk kelompok warna ....", options: ["primer", "sekunder", "tersier", "netral"], ans: 0 },
+      { q: "Warna yang diperoleh dari campuran dua warna primer disebut ....", options: ["sekunder", "tersier", "netral", "primer"], ans: 0 },
+      { q: "Permukaan benda yang dapat dirasakan kasar, halus, licin, atau bergelombang disebut ....", options: ["tekstur", "garis", "ruang", "bidang"], ans: 0 },
+      { q: "Contoh benda di sekitar kita yang memiliki bentuk geometris adalah ....", options: ["kotak pensil", "awan", "batu", "daun"], ans: 0 },
+      { q: "Unsur seni rupa yang menunjukkan kesan jauh dan dekat dalam sebuah gambar adalah ....", options: ["ruang", "warna", "garis", "titik"], ans: 0 },
+      { q: "Prinsip seni rupa yang menunjukkan kesan tidak berat sebelah disebut ....", options: ["keseimbangan", "kesatuan", "irama", "penekanan"], ans: 0 },
+      { q: "Pengaturan terhadap unsur garis, raut, warna, tekstur dan gelap terang secara berulang-ulang merupakan prinsip ....", options: ["irama", "kesatuan", "keseimbangan", "penekanan"], ans: 0 },
+      { q: "Suatu ruang yang berada di dalam bidang disebut ruang ....", options: ["positif", "negatif", "tengah", "privasi"], ans: 0 },
+      { q: "Warna yang berfungsi supaya lebih terang dan lebih muda adalah warna ....", options: ["putih", "hitam", "merah", "hijau"], ans: 0 },
+      { q: "Prinsip irama dalam suatu karya seni rupa disebut juga ....", options: ["ritme", "kesatuan", "keseimbangan", "proporsi"], ans: 0 },
+      { q: "Prinsip <i>point of interest</i> dalam suatu karya seni rupa disebut prinsip ....", options: ["penekanan", "gradasi", "proporsi", "kesatuan"], ans: 0 },
+      { q: "Alat yang digunakan untuk membuat sketsa atau lukisan di buku gambar adalah ....", options: ["pensil", "kapur", "palet", "penghapus"], ans: 0 },
+      { q: "Ritme dalam seni rupa adalah ....", options: ["pengulangan unsur seni rupa secara teratur", "perbedaan ukuran benda", "campuran berbagai warna", "bentuk benda yang tidak beraturan"], ans: 0 },
+      { q: "Ritme dalam karya seni rupa dapat terbentuk melalui pengulangan ....", options: ["garis, bentuk, warna, dan pola", "kata-kata dan kalimat", "suara dan musik saja", "gerakan tubuh saja"], ans: 0 },
+      { q: "Berikut yang termasuk penghasil karya seni, kecuali ....", options: ["petani", "seniman", "desainer", "perancang"], ans: 0 },
+      { q: "Ritme dalam seni rupa dapat diartikan sebagai ....", options: ["pengaturan berulang dari elemen-elemen visual dalam sebuah karya seni", "perspektif visual", "teknik menggambar pohon", "pola geometris pada bidang datar"], ans: 0 },
+      { q: "Seni visual merupakan cabang seni yang karyanya dinikmati melalui indra ....", options: ["penglihatan", "penciuman", "peraba", "pendengaran"], ans: 0 },
+      { q: "Irama perubahan dari kecil ke besar disebut irama ....", options: ["progresif", "kesatuan", "mengalun", "repetitif"], ans: 0 },
+      { q: "Ritme pengulangan menghasilkan gambar yang ....", options: ["estetik", "monoton", "indah", "jelas"], ans: 0 },
+      { q: "Daun di pohon yang dapat ditemui di sekitar alam merupakan contoh ritme ....", options: ["repetitif", "oposisi", "transisi", "kesatuan"], ans: 0 },
+      { q: "Pada seni rupa, irama atau ritme terbentuk karena ....", options: ["pengulangan", "media", "ukuran", "warna"], ans: 0 },
+      { q: "Ritme pengulangan atau repetisi adalah penyusunan bentuk, ukuran, dan warna yang ....", options: ["sama", "kontras", "berbeda", "bebas"], ans: 0 },
+      { q: "Susunan ubin lantai yang memiliki motif berulang merupakan contoh ....", options: ["ritme visual", "warna primer", "tekstur kasar", "bentuk bebas"], ans: 0 },
+      { q: "Pengulangan bentuk lingkaran dengan jarak yang sama dapat menghasilkan kesan ....", options: ["ritmis dan teratur", "tidak beraturan", "berantakan", "tidak seimbang"], ans: 0 },
+      { q: "Berikut ini yang merupakan contoh ritme pada benda buatan manusia adalah ....", options: ["susunan jendela pada gedung", "awan di langit", "gunung di kejauhan", "ombak di laut"], ans: 0 },
+      { q: "Tujuan penggunaan ritme dalam karya seni rupa adalah ....", options: ["menciptakan kesan gerak dan keteraturan", "membuat karya terlihat membosankan", "menghilangkan keindahan karya", "membuat gambar sulit dipahami"], ans: 0 },
+      { q: "Sebuah konsep untuk mematangkan hasil karya yang akan dibuat disebut ....", options: ["komposisi", "unsur seni rupa", "prinsip kesatuan", "prinsip seni rupa"], ans: 0 },
+      { q: "Proporsi dalam menggambar adalah ....", options: ["perbandingan ukuran antara bagian-bagian objek", "penggunaan warna yang beragam", "pengulangan bentuk secara teratur", "penggunaan garis yang tebal"], ans: 0 },
+      { q: "Komposisi dalam menggambar adalah ....", options: ["cara mengatur dan menyusun objek dalam bidang", "cara menghapus gambar", "cara mencampurkan warna", "cara membuat garis lengkung"], ans: 0 },
+      { q: "Prinsip menggambar yang mencermati ukuran objek yang sedang digambar disebut ....", options: ["proporsi", "keseimbangan", "kesatuan", "komposisi"], ans: 0 },
+      { q: "Kesan serasi pada suatu objek pada dasarnya bersifat ....", options: ["relatif", "sementara", "indah", "halus"], ans: 0 },
+      { q: "Menyusun unsur seni rupa yang bagian kiri atau kanan itu tidak sama tetapi seimbang disebut komposisi ....", options: ["asimetris", "kecil", "simetris", "sentral"], ans: 0 },
+      { q: "Contoh objek yang dapat digambar dengan memperhatikan proporsi dan komposisi adalah ....", options: ["buah-buahan di atas meja", "tulisan tanpa bentuk", "garis yang tidak beraturan", "coretan sembarang"], ans: 0 },
+      { q: "Menggambar beberapa objek dengan ukuran yang berbeda sesuai bentuk aslinya merupakan penerapan ....", options: ["proporsi", "tekstur", "irama", "kontras"], ans: 0 },
+      { q: "Motif-motif ragam hias berpola tumbuhan dari Cirebon memancarkan keindahan ....", options: ["alam tropis", "seniman", "sosial", "budaya"], ans: 0 },
+      { q: "Ragam hias berpola tumbuhan dari Jepara adalah ....", options: ["seni dekoratif menggunakan motif tumbuhan Jepara", "ragam hias yang dibuat dari tumbuhan asli Jepara", "kerajinan tradisional yang dilakukan di Jepara", "semua kerajinan dari Jepara"], ans: 0 },
+      { q: "Manfaat mempelajari proporsi dan komposisi dalam menggambar adalah ....", options: ["membuat gambar lebih seimbang, menarik, dan sesuai bentuk objek", "membuat gambar terlihat berantakan", "membatasi kreativitas dalam berkarya", "membuat gambar tanpa ukuran"], ans: 0 }
+    ]
+  },
+
+  pai5: {
+    title: "Latihan Soal PAI — Kelas V",
+    questions: [
+      { q: "Hukum bacaan dalam ilmu tajwid ada berbagai macam. Idgam mutamatsilain adalah nama lain dari hukum bacaan idgam ....", options: ["mimi", "bigunnah", "bilagunnah", "mutajanisain"], ans: 0 },
+      { q: "Idgam mimi adalah hukum bacaan yang terjadi apabila terdapat mim sukun yang bertemu dengan huruf mim. Cara membacanya adalah dengan ....", options: ["memasukkan huruf mim sukun ke huruf berikutnya sambil didengungkan", "membunyikannya samar-samar di bibir dan didengungkan", "jelas di bibir dengan mulut tertutup", "memasukkan huruf mim sukun ke huruf berikutnya sambil disamarkan"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi potongan hadis <span class='arab'>آيَةُ ... ثَلَاثٌ</span> adalah ....", options: ["<span class='arab-opt'>اَلْمُنَافِقِ</span>", "<span class='arab-opt'>اَلْمُنَافِقُ</span>", "<span class='arab-opt'>اَلْمُنَافِقَةِ</span>", "<span class='arab-opt'>اَلْمُنَفِقِ</span>"], ans: 0 },
+      { q: "Salah satu hukum bacaan dalam ilmu tajwid adalah mim sukun. Hukum bacaan mim sukun yang dibaca jelas di bibir dengan mulut tertutup adalah ....", options: ["izhar syafawi", "idgam mimi", "ikhfa' syafawi", "idgam bigunnah"], ans: 0 },
+      { q: "Perhatikan ayat berikut: <span class='arab'>إِنَّ الَّذِينَ كَفَرُوا سَوَاءٌ عَلَيْهِمْ أَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ</span> Hukum bacaan mim sukun yang terdapat pada ayat tersebut ada ..., yaitu ...", options: ["lima, izhar syafawi", "dua, izhar syafawi", "tiga, idgam mimi", "empat, ikhfa' syafawi"], ans: 0 },
+      { q: "Lafal <span class='arab'>فَلَهُمْ أَجْرٌ</span> mengandung hukum bacaan mim sukun karena terdapat ....", options: ["mim sukun bertemu dengan alif", "jim sukun bertemu dengan ra'", "mim sukun yang huruf sebelumnya berharakat dammah", "mim sukun bertemu dengan huruf berharakat fathah"], ans: 0 },
+      { q: "Ketika diberi amanah untuk menjaga barang titipan temannya, Dinar menggunakannya tanpa izin. Sikap Dinar mencerminkan salah satu ciri orang munafik yang lafal hadisnya berbunyi ....", options: ["<span class='arab-opt'>وَإِذَا اؤْتُمِنَ خَانَ</span>", "<span class='arab-opt'>إِذَا حَدَّثَ كَذَبَ</span>", "<span class='arab-opt'>آيَةُ الْمُنَافِقِ ثَلَاثٌ</span>", "<span class='arab-opt'>وَإِذَا وَعَدَ أَخْلَفَ</span>"], ans: 0 },
+      { q: "Mira membaca potongan ayat yang berbunyi <span class='arab'>تَرْمِيهِم بِحِجَارَةٍ</span>. Ayat yang dibaca Mira mengandung hukum bacaan ....", options: ["ikhfa' syafawi", "idgam mimi", "izhar syafawi", "ikhfa' haqiqi"], ans: 0 },
+      { q: "Ahmad selalu berkata jujur dan tidak pernah berbohong, meskipun dalam keadaan sulit. Sikap Ahmad mencerminkan isi kandungan surah Al-Munafiqun ayat 1–4, yaitu ....", options: ["selalu berkata jujur agar terhindar dari sifat munafik", "berpura-pura baik agar dipercaya orang lain", "menyembunyikan kebenaran agar tidak mendapat masalah", "tidak berani mengakui kesalahan"], ans: 0 },
+      { q: "Perhatikan potongan ayat <span class='arab'>اتَّخَذُوا أَيْمَانَهُمْ جُنَّةً</span>! Potongan ayat tersebut menjelaskan salah satu perilaku orang munafik yang harus dihindari, yaitu ....", options: ["menggunakan sumpah palsu untuk melindungi diri", "beribadah dengan ikhlas dan penuh keimanan", "menolong sesama tanpa mengharapkan imbalan", "selalu berkata jujur dalam setiap keadaan"], ans: 0 },
+      { q: "Al-Khabir adalah salah satu asmaulhusna. Al-Khabir artinya Allah Maha ....", options: ["Teliti", "Kuat", "Mematikan", "Kekal"], ans: 0 },
+      { q: "Disiplin merupakan salah satu akhlak terpuji yang harus dibiasakan. Berikut contoh perilaku yang menerapkan sikap disiplin adalah ....", options: ["tidak menunda-nunda dalam mengerjakan tugas", "bersikap sabar dan mampu menahan amarah", "menyesali perbuatan dan tidak mengulanginya lagi", "menyiapkan peralatan sekolah sendiri"], ans: 0 },
+      { q: "Setiap orang dapat berjalan karena kekuatan yang ada pada kakinya. Kekuatan tersebut sesungguhnya merupakan ... dari Allah Swt.", options: ["pemberian", "siksaan", "hukuman", "ujian"], ans: 0 },
+      { q: "Allah Swt. sangat mencintai orang yang memiliki sifat pemaaf. Berikut yang bukan merupakan hikmah bagi orang yang memiliki sifat pemaaf adalah ....", options: ["hati menjadi resah dan gelisah", "mendapat pahala dari Allah Swt.", "memiliki banyak teman", "terhindar dari stres"], ans: 0 },
+      { q: "Setiap pagi Andi selalu memberi makan dan minum kucing peliharaannya. Sikap Andi tersebut meneladani asmaulhusna ....", options: ["Al-Muhyi", "Al-Qawiyy", "Al-Khabir", "Al-Ba'its"], ans: 0 },
+      { q: "Setiap orang dianjurkan untuk membaca istigfar dalam berbagai situasi. Arti dari kalimat istigfar yang tepat adalah ....", options: ["aku memohon ampun kepada Allah yang Mahaagung", "tiada tuhan selain Allah", "segala puji bagi Allah", "maha suci Allah"], ans: 0 },
+      { q: "Setiap manusia pasti pernah melakukan kesalahan, baik disengaja maupun tidak. Salah satu cara agar kesalahan tersebut diampuni oleh Allah Swt. adalah dengan memperbanyak membaca kalimat ....", options: ["istigfar", "tahmid", "tahlil", "takbir"], ans: 0 },
+      { q: "Seorang muslim dianjurkan untuk memiliki perilaku mandiri. Salah satu ciri orang yang mandiri adalah ....", options: ["membuat jadwal kegiatan harian", "selalu mengerjakan sesuatu dengan meminta bantuan orang lain", "bergantung kepada orang lain", "bermalas-malasan"], ans: 0 },
+      { q: "Mengetuk pintu rumah orang lain tidak boleh melebihi batasan yang telah ditentukan. Batasan mengetuk pintu rumah orang lain adalah sebanyak ... kali.", options: ["tiga", "dua", "empat", "lima"], ans: 0 },
+      { q: "Saat hujan turun deras dan terjadi angin kencang, dalam kondisi seperti ini sebaiknya Kamila membaca kalimat ....", options: ["istigfar", "tahlil", "tahmid", "takbir"], ans: 0 },
+      { q: "Zakat bagi seorang muslim terbagi atas beberapa macam. Zakat berupa bahan pokok yang dikeluarkan pada bulan Ramadan hingga menjelang Idulfitri disebut zakat ....", options: ["fitrah", "umum", "profesi", "mal"], ans: 0 },
+      { q: "Menunaikan zakat fitrah dapat dilakukan pada waktu-waktu tertentu. Zakat yang dikeluarkan sesudah terbenamnya matahari pada hari terakhir bulan Ramadan termasuk waktu ....", options: ["wajib", "afdhal", "mubah", "makruh"], ans: 0 },
+      { q: "Pak Imran tidak memiliki penghasilan tetap dan tidak mampu mencukupi kebutuhan sehari-hari keluarganya. Pak Imran termasuk dalam golongan ....", options: ["fakir", "miskin", "mualaf", "garim"], ans: 0 },
+      { q: "Infak biasanya dikeluarkan dalam bentuk uang. Adapun sedekah dapat berupa ....", options: ["barang apa pun yang bermanfaat", "sejumlah barang berharga", "barang-barang yang tidak berguna", "harta yang didapatkan dengan cara haram"], ans: 0 },
+      { q: "Sedekah baik dilakukan dalam kehidupan sehari-hari. Sedekah adalah memberikan sesuatu kepada orang lain tanpa mengharap ....", options: ["imbalan siapa pun", "pahala dari Allah Swt.", "rida Allah Swt.", "balasan dari Allah Swt."], ans: 0 },
+      { q: "Bu Marlin baru saja masuk Islam sehingga ia termasuk golongan penerima zakat. Bu Marlin disebut dengan ....", options: ["mualaf", "garim", "fi sabilillah", "ibnu sabil"], ans: 0 },
+      { q: "Zakat fitrah yang wajib dikeluarkan oleh setiap muslim adalah 1 sha'. Satu sha' setara dengan ... liter beras.", options: ["3,5", "1", "1,5", "2,5"], ans: 0 },
+      { q: "Manusia telah diberikan rezeki oleh Allah Swt. Bersedekah adalah salah satu wujud ... atas rezeki tersebut.", options: ["syukur", "kecewa", "pasrah", "kesedihan"], ans: 0 },
+      { q: "Orang yang gemar berinfak akan dilipatgandakan pahalanya sebanyak 700 kali lipat. Hal tersebut dijelaskan dalam surah Al-Baqarah ayat ....", options: ["261", "264", "263", "262"], ans: 0 },
+      { q: "Infak artinya membelanjakan atau menafkahkan harta di jalan Allah Swt. Kita dianjurkan untuk menginfakkan harta yang ....", options: ["kita cintai", "tidak berguna", "sudah usang", "banyak"], ans: 0 },
+      { q: "Seorang muslim dan muslim lainnya bersaudara. Rasulullah Saw. menyampaikan bahwa yang membedakan manusia di hadapan Allah Swt. adalah ....", options: ["ketakwaannya", "hartanya", "wajahnya", "prestasinya"], ans: 0 },
+      { q: "Rasulullah Saw. mengajarkan tentang ukhuah Islamiah. Ukhuah Islamiah adalah ukhuwah yang terjalin antar ....", options: ["umat Islam", "bangsa", "golongan", "suku"], ans: 0 },
+      { q: "Manusia dijadikan berbangsa-bangsa dan bersuku-suku untuk saling mengenal. Berikut sikap yang tepat terkait dengan hal tersebut adalah ....", options: ["kita diperintahkan untuk saling menghormati dan menyayangi", "kita diminta untuk berkenalan dengan semua orang di dunia", "kita harus menjadi warga negara yang kuat dan berani", "kita harus berbuat baik dengan orang yang sebangsa saja"], ans: 0 },
+      { q: "Dua tahun setelah Fathu Makkah, Nabi Muhammad Saw. berniat pergi haji. Haji yang dilakukan tersebut dinamakan ....", options: ["haji wada'", "haji tamattu'", "haji qiran", "haji ifrad"], ans: 0 },
+      { q: "Rasulullah Saw. telah berhasil melaksanakan dakwahnya di Madinah. Berikut yang bukan termasuk faktor keberhasilan tersebut adalah ....", options: ["berpangku pada takdir yang diberikan oleh Allah Swt.", "sikap sabar dan tabah dalam menghadapi tantangan", "memaafkan kesalahan orang lain tanpa membalas perbuatannya", "berdakwah dengan cara yang lembut dan santun"], ans: 0 },
+      { q: "Salah satu tujuan Nabi Muhammad Saw. berdakwah di Madinah adalah untuk menyejahterakan masyarakat Madinah. Berikut strategi yang dilakukan oleh Rasulullah Saw. untuk mencapai tujuan tersebut adalah ....", options: ["mewajibkan orang yang mampu untuk berzakat", "memberikan uang secara cuma-cuma kepada masyarakat Madinah", "berbagi makanan kepada kaum muslimin dan nonmuslim", "memperbolehkan kaum muslimin meminta-minta"], ans: 0 },
+      { q: "Banyak sahabat nabi yang masih tidak kuasa menahan kesedihan setelah mendengar kabar wafatnya Rasulullah Saw. Di antara sahabat nabi yang tidak percaya dengan kabar tersebut adalah ....", options: ["Umar bin Khattab R.A.", "Abu Bakar Ash-Shiddiq R.A.", "Utsman bin Affan R.A.", "Ali bin Abi Thalib R.A."], ans: 0 },
+      { q: "Ketika menyampaikan khotbah wada', turunlah wahyu surah Al-Ma'idah ayat 3. Ketika itu, beberapa sahabat menangis karena ....", options: ["menyadari bahwa Rasulullah Saw. akan segera meninggalkan mereka", "bersyukur atas selesainya tugas kaum muslimin", "merasa tidak aman karena kehilangan pelindung dari tekanan Quraisy", "bahagia karena agama Islam telah sempurna"], ans: 0 },
+      { q: "Nabi Muhammad Saw. berdakwah dengan memberikan teladan dalam berperilaku. Berikut yang termasuk teladan tersebut adalah ....", options: ["hidup dalam kesederhanaan", "berdakwah dengan kasar", "hidup dengan harta yang berlimpah", "menyanyangi umat yang Islam saja"], ans: 0 },
+      { q: "Rasulullah Saw. menyusun banyak strategi untuk berdakwah di Madinah. Ketika berada di Madinah, hal yang pertama kali dilakukan oleh Nabi Muhammad Saw. adalah membangun ....", options: ["Masjid Nabawi", "Masjidilharam", "Masjid Quba", "Masjidilaqsa"], ans: 0 }
+    ]
+  },
+
+  pjok5: {
+    title: "Latihan Soal PJOK — Kelas V",
+    questions: [
+      { q: "Perhatikan beberapa pernyataan berikut:<br>(1) melempar &nbsp; (2) menangkap &nbsp; (3) menggiring &nbsp; (4) menunggu<br>Berdasarkan pernyataan tersebut, yang termasuk gerak manipulatif ditunjukkan oleh nomor ....", options: ["(1), (2) dan (3)", "(1) dan (3)", "(1), (3) dan (4)", "(2) dan (4)"], ans: 0 },
+      { q: "Lempar tangkap bola dilakukan dengan membagi dua kelompok yang berdiri saling ....", options: ["berhadapan", "membelakangi", "berbaris", "berdempetan"], ans: 0 },
+      { q: "Memantulkan bola sambil berjalan disebut ....", options: ["menggiring", "melempar", "menangkap", "mengumpan"], ans: 0 },
+      { q: "Nama lain dari gerakan melempar setinggi atas kepala dalam permainan bola basket adalah ....", options: ["overhead pass", "chest pass", "bounce pass", "passing"], ans: 0 },
+      { q: "Permainan lempar tangkap bola sebaiknya dilakukan secara ....", options: ["berpasangan", "individu", "mandiri", "virtual"], ans: 0 },
+      { q: "Posisi jari-jari tangan saat menangkap bola adalah ....", options: ["terbuka", "rapat", "menggenggam", "menempel"], ans: 0 },
+      { q: "Gerakan menggiring bola dalam permainan bola basket disebut ....", options: ["dribble", "shooting", "passing", "jumping"], ans: 0 },
+      { q: "Tujuan melempar bola dari depan dada adalah ....", options: ["memberi umpan akurat kepada teman", "menjauhkan diri dari lawan", "menyulitkan teman", "memudahkan lawan"], ans: 0 },
+      { q: "Nama lain dari melempar bola setinggi dada dalam permainan bola basket adalah ....", options: ["chest pass", "overhead pass", "bounce pass", "passing"], ans: 0 },
+      { q: "Pukulan pertama untuk memulai permainan bola voli disebut ....", options: ["servis", "umpan bawah", "umpan atas", "smash"], ans: 0 },
+      { q: "Gerakan yang digunakan untuk melambungkan bola ke atas dalam bola voli adalah ....", options: ["passing atas", "servis atas", "servis bawah", "passing bawah"], ans: 0 },
+      { q: "Dalam permainan net bola voli, gerakan passing digunakan untuk melakukan ....", options: ["umpan", "serangan", "pertahanan", "permulaan"], ans: 0 },
+      { q: "Permainan bola voli merupakan jenis permainan ....", options: ["net", "invasi", "lapangan", "akuatik"], ans: 0 },
+      { q: "Jenis bola yang digunakan dalam permainan bola voli adalah ....", options: ["bola besar", "bola kecil", "bola tanggung", "bola sepak"], ans: 0 },
+      { q: "Gerakan passing bawah melewati net dilakukan secara ....", options: ["berpasangan", "mandiri", "individu", "single"], ans: 0 },
+      { q: "Gerakan dalam permainan bola voli dengan kedua lengan dirapatkan lurus ke depan bawah untuk memantulkan bola disebut passing ....", options: ["bawah", "atas", "pendek", "panjang"], ans: 0 },
+      { q: "Jumlah pemain dalam permainan bola voli dalam satu tim adalah ... pemain.", options: ["6", "4", "8", "11"], ans: 0 },
+      { q: "Melempar, menangkap, dan memukul termasuk dalam gerakan ....", options: ["manipulatif", "lokomotor", "nonlokomotor", "psikomotor"], ans: 0 },
+      { q: "Gerakan manipulatif yang digunakan untuk membagi bola disebut ....", options: ["melempar", "memukul", "menangkap", "menggiring"], ans: 0 },
+      { q: "Ketika melakukan gerakan melempar bola menggelinding, bola bergulir ....", options: ["menyusur tanah", "setinggi lutut", "setinggi dada", "setinggi bahu"], ans: 0 },
+      { q: "Tongkat pemukul yang digunakan dalam permainan bola kasti terbuat dari ....", options: ["kayu", "plastik", "besi", "aluminium"], ans: 0 },
+      { q: "Perhatikan gerak berikut:<br>(1) melempar &nbsp; (2) menangkap &nbsp; (3) memukul &nbsp; (4) menggiring<br>Berdasarkan gerak tersebut, yang termasuk gerak dasar dalam permainan kasti ditunjukkan oleh nomor ....", options: ["(1), (2), dan (3)", "(1) dan (3)", "(2) dan (4)", "(2), (3) dan (4)"], ans: 0 },
+      { q: "Ketika akan menangkap bola, posisi jari-jari tangan adalah ....", options: ["direnggangkan", "dirapatkan", "ditutup rapat", "disatukan"], ans: 0 },
+      { q: "Gerakan membagi bola dalam permainan lapangan disebut dengan gerakan ....", options: ["melempar", "melihat", "memukul", "menangkap"], ans: 0 },
+      { q: "Pencak silat merupakan kategori cabang olahraga ....", options: ["bela diri", "permainan invasi", "permainan net", "permainan lapangan"], ans: 0 },
+      { q: "Ketika melakukan kuda-kuda tengah, kaki ditekuk hingga hampir membentuk sudut ....", options: ["90 derajat", "180 derajat", "60 derajat", "45 derajat"], ans: 0 },
+      { q: "Pola gerak dasar dalam bela diri pencak silat yang bertujuan untuk menyerang menggunakan tangan adalah ....", options: ["pukulan", "kuda-kuda", "tangkisan", "tendangan"], ans: 0 },
+      { q: "Ketika melakukan pola gerak dasar tangkisan luar, arah lintasan tangkisannya adalah ....", options: ["dari dalam ke luar", "dari luar ke dalam", "dari atas ke bawah", "dari bawah ke atas"], ans: 0 },
+      { q: "Pola langkah ladam merupakan langkah dalam bela diri pencak silat yang membentuk ....", options: ["huruf U", "huruf S", "gergaji", "pola lingkaran"], ans: 0 },
+      { q: "Sikap pasang dalam pencak silat dengan kedua kaki dibuka lebar sejajar dan kedua lutut ditekuk seimbang ke bawah disebut ....", options: ["kuda-kuda tengah", "kuda-kuda depan", "kuda-kuda belakang", "kuda-kuda samping"], ans: 0 },
+      { q: "Berikut yang bukan manfaat dari senam lantai adalah ....", options: ["membuat tubuh jadi lelah", "meningkatkan kelenturan tubuh", "meningkatkan kekuatan otot", "membantu meningkatkan kebugaran jasmani"], ans: 0 },
+      { q: "Sikap kapal terbang dilakukan dengan mengangkat salah satu kaki ke arah ....", options: ["belakang", "samping", "bawah", "depan"], ans: 0 },
+      { q: "Berikut gerakan keseimbangan dengan menggunakan satu kaki adalah ....", options: ["sikap kapal terbang", "meroda", "headstand", "handstand"], ans: 0 },
+      { q: "Ketika melakukan gerakan berguling ke depan berat badan dipindahkan ke ....", options: ["depan", "belakang", "samping", "atas"], ans: 0 },
+      { q: "Bagian tubuh yang menyentuh matras terlebih dahulu ketika melakukan gerakan guling depan adalah ....", options: ["tengkuk", "ubun-ubun", "wajah", "kepala"], ans: 0 },
+      { q: "Tujuan melakukan gerakan sikap kapal terbang yaitu untuk melatih ....", options: ["keseimbangan", "kekuatan", "kecepatan", "ketepatan"], ans: 0 },
+      { q: "Gerakan guling depan sering disebut dengan istilah ....", options: ["forward roll", "back roll", "handspring", "headspring"], ans: 0 },
+      { q: "Aktivitas keseimbangan dengan tumpuan kepala disebut ....", options: ["headstand", "sikap lilin", "handstand", "kayang"], ans: 0 },
+      { q: "Gerakan berguling dengan memindahkan berat badan ke depan disebut ....", options: ["guling depan", "guling belakang", "sikap kapal terbang", "meroda"], ans: 0 },
+      { q: "Gerakan senam lantai dengan posisi tubuh telentang lalu mengangkat kedua kaki lurus ke atas ditopang kedua tangan di pinggang merupakan gerakan ....", options: ["sikap lilin", "guling depan", "guling belakang", "sikap kapal terbang"], ans: 0 }
+    ]
+  },
+
+  pancasila5: {
+    title: "Latihan Soal Pendidikan Pancasila — Kelas V",
+    questions: [
+      { q: "Menyiapkan dasar-dasar kemerdekaan Indonesia, memenuhi kriteria sebuah negara merdeka mencakup wilayah, populasi, pemerintahan dan pengakuan internasional merupakan tugas dari ....", options: ["BPUPKI", "PPKI", "panitia sembilan", "panitia kecil"], ans: 0 },
+      { q: "BPUPKI adalah singkatan dari ....", options: ["Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia", "Badan Penyelidik Usaha Persatuan Kerakyatan Indonesia", "Badan Persiapan Upaya Persiapan Kemerdekaan Indonesia", "Badan Penyelidik Upaya Persatuan Kemerdekaan Indonesia"], ans: 0 },
+      { q: "Ketua BPUPKI saat Pancasila dirumuskan adalah ....", options: ["Radjiman Widyodiningrat", "Ir. Soekarno", "Moh. Hatta", "Mr. Achmad Soebardjo"], ans: 0 },
+      { q: "Tokoh yang pertama kali menyampaikan usulan dasar negara (Pancasila) pada sidang BPUPKI adalah ....", options: ["Mohammad Yamin", "Ir. Soekarno", "Soeharto", "Soepomo"], ans: 0 },
+      { q: "Berikut salah satu rumusan dasar negara oleh Ir. Soekarno adalah ....", options: ["internasionalisme dan perikemanusiaan", "keseimbangan lahir dan batin", "kekeluargaan", "musyawarah"], ans: 0 },
+      { q: "Hari lahir Pancasila diperingati pada tanggal ....", options: ["1 Juni", "1 Juli", "17 Agustus", "22 April"], ans: 0 },
+      { q: "Perhatikan nama-nama tokoh berikut:<br>(1) Ir. Soekarno &nbsp; (2) Drs. Moh. Hatta &nbsp; (3) Ki Hajar Dewantara &nbsp; (4) Soepomo<br>Tokoh perumus dasar negara pada sidang pertama BPUPKI ditunjukkan oleh nomor ....", options: ["(1) dan (4)", "(1), (2), dan (4)", "(1) dan (3)", "(1) dan (2)"], ans: 0 },
+      { q: "Sila pertama pada rancangan dasar negara (Piagam Jakarta) dianggap menuai kontra karena perbedaan pendapat golongan ....", options: ["Islam dan kebangsaan", "tua dan muda", "kota dan pedalaman", "kemerdekaan"], ans: 0 },
+      { q: "Lambang sila ketiga Pancasila adalah ....", options: ["pohon beringin", "kepala banteng", "bintang", "rantai"], ans: 0 },
+      { q: "Sila kedua Pancasila mengajarkan kita untuk ....", options: ["menghargai kemanusiaan", "taat beribadah", "cinta tanah air", "menaati aturan"], ans: 0 },
+      { q: "Berbicara sopan dengan kedua orang tua merupakan sikap sesuai sila ... Pancasila.", options: ["kedua", "kelima", "keempat", "ketiga"], ans: 0 },
+      { q: "Contoh pengamalan sila keempat di sekolah adalah ....", options: ["bermusyawarah menentukan jadwal piket", "bermain sendiri saat istirahat", "membantu teman yang jatuh", "memberi sedekah"], ans: 0 },
+      { q: "Contoh pengamalan sila kelima dalam kehidupan masyarakat adalah ....", options: ["berlaku adil dalam pembagian tugas", "berdoa sebelum belajar", "mengolok teman yang berbeda suku", "membantu orang miskin"], ans: 0 },
+      { q: "Berikut yang bukan contoh pengamalan sila kelima di lingkungan sekolah adalah ....", options: ["berperilaku buruk pada teman", "bekerja sama dalam membersihkan kelas", "saling menghargai sesama teman", "selalu berteman baik dengan semua teman"], ans: 0 },
+      { q: "Sikap yang harus diteladani dari para pendiri bangsa Indonesia adalah ....", options: ["kerja sama", "individualisme", "kekerasan", "penaklukan"], ans: 0 },
+      { q: "Berikut ini contoh pengamalan sila pertama Pancasila adalah ....", options: ["menghargai teman yang berbeda agama", "mengikuti upacara bendera", "membantu teman yang kesusahan", "menjaga kebersihan lingkungan"], ans: 0 },
+      { q: "Pancasila dan UUD 1945 disahkan pada tanggal ....", options: ["18 Agustus 1945", "15 Agustus 1945", "16 Agustus 1945", "17 Agustus 1945"], ans: 0 },
+      { q: "Tokoh perumus dasar negara yang menyampaikan pidato pada tanggal 31 Mei 1945 adalah ....", options: ["Mr. Soepomo", "M. Mohammad Yamin", "Ir. Soekarno", "Mr. A.A Maramis"], ans: 0 },
+      { q: "Sidang pertama BPUPKI berakhir dengan pidato Ir. Soekarno yang dilaksanakan pada tanggal ....", options: ["1 Juni 1945", "17 Agustus 1945", "28 Oktober 1928", "20 Mei 1945"], ans: 0 },
+      { q: "Nilai keadilan tertuang dalam sila ....", options: ["kelima", "keempat", "kedua", "pertama"], ans: 0 },
+      { q: "Norma adalah ....", options: ["aturan hidup yang mengatur perilaku manusia", "keinginan masyarakat", "peraturan dari sekolah", "kebiasaan yang dilakukan terus menerus"], ans: 0 },
+      { q: "Norma dalam kehidupan bermasyarakat terbagi menjadi ... macam.", options: ["4", "5", "3", "2"], ans: 0 },
+      { q: "Norma yang berasal dari Tuhan dan bersifat wajib bagi pemeluk agama disebut norma ....", options: ["agama", "kesopanan", "kesusilaan", "hukum"], ans: 0 },
+      { q: "Norma kesopanan mengatur tentang ....", options: ["sopan santun", "menjaga rahasia", "peraturan pemerintah", "ketuhanan"], ans: 0 },
+      { q: "Berikut contoh penerapan norma kesopanan adalah ....", options: ["mengucapkan terima kasih", "menaati rambu lalu lintas", "tidak merusak lingkungan", "membayar pajak"], ans: 0 },
+      { q: "Berikut contoh penerapan norma hukum adalah ....", options: ["mematuhi peraturan", "memberi salam", "berdoa sebelum makan", "mendengarkan nasihat"], ans: 0 },
+      { q: "Menggunakan tangan kanan saat menerima sesuatu adalah contoh pelaksanaan norma ....", options: ["kesopanan", "agama", "hukum", "kesusilaan"], ans: 0 },
+      { q: "Norma yang bersumber dari ajaran Tuhan adalah norma ....", options: ["agama", "kesusilaan", "kesopanan", "hukum"], ans: 0 },
+      { q: "Tujuan utama adanya norma dalam kehidupan masyarakat adalah ....", options: ["menciptakan ketertiban dan kedamaian", "membuat masyarakat merasa takut", "membatasi hubungan antar manusia", "memberikan hukuman kepada semua orang"], ans: 0 },
+      { q: "Norma kesusilaan bersumber dari ....", options: ["hati nurani manusia", "peraturan pemerintah", "kebiasaan masyarakat", "perintah pemimpin"], ans: 0 },
+      { q: "Norma hukum memiliki sifat yang ....", options: ["memaksa dan memiliki sanksi tegas", "tidak mengikat", "hanya berlaku di lingkungan keluarga", "berlaku bagi kelompok tertentu saja"], ans: 0 },
+      { q: "Jika seseorang melanggar norma yang berlaku, maka akibatnya adalah ....", options: ["dapat menerima sanksi sesuai norma yang dilanggar", "selalu mendapatkan penghargaan", "tidak memiliki kewajiban lagi", "mendapatkan kebebasan tanpa batas"], ans: 0 },
+      { q: "Hak adalah sesuatu yang ....", options: ["seharusnya diterima atau diperoleh seseorang", "harus dilaksanakan dengan penuh tanggung jawab", "dilarang dilakukan oleh setiap orang", "harus diberikan sebagai hukuman"], ans: 0 },
+      { q: "Salah satu hak seorang siswa di sekolah adalah ....", options: ["mendapatkan pendidikan dan pengajaran", "merusak fasilitas sekolah", "mengganggu teman saat belajar", "tidak mengikuti kegiatan pembelajaran"], ans: 0 },
+      { q: "Setiap anak memiliki hak untuk mendapatkan ....", options: ["pendidikan dan kasih sayang", "perlakuan tidak adil", "kebebasan melanggar aturan", "keistimewaan dibandingkan anak lain"], ans: 0 },
+      { q: "Kewajiban adalah sesuatu yang harus ....", options: ["dilaksanakan dengan penuh tanggung jawab", "dihindari", "dituntut dari orang lain", "diberikan kepada orang lain"], ans: 0 },
+      { q: "Salah satu kewajiban siswa di sekolah adalah ....", options: ["mematuhi tata tertib sekolah", "mendapatkan nilai yang bagus", "menggunakan fasilitas sekolah", "mendapatkan perlindungan guru"], ans: 0 },
+      { q: "Contoh kewajiban anak di lingkungan keluarga adalah ....", options: ["membantu orang tua sesuai kemampuan", "mendapatkan kasih sayang", "mendapatkan makanan", "mendapatkan perlindungan"], ans: 0 },
+      { q: "Hak dan kewajiban harus dilaksanakan secara ....", options: ["seimbang", "terpisah", "tidak teratur", "terpaksa"], ans: 0 },
+      { q: "Tanggung jawab merupakan sikap seseorang yang ....", options: ["melaksanakan tugas dan menerima akibat dari perbuatannya", "menghindari tugas yang diberikan", "menyerahkan semua pekerjaan kepada orang lain", "menyalahkan orang lain atas kesalahannya"], ans: 0 }
+    ]
+  },
+
+  ipas5: {
+    title: "Latihan Soal IPAS — Kelas V",
+    questions: [
+      { q: "Indonesia disebut sebagai negara kepulauan karena ....", options: ["terdiri atas ribuan pulau yang tersebar di wilayahnya", "memiliki banyak gunung berapi", "memiliki banyak bangunan tinggi", "seluruh wilayahnya berupa daratan"], ans: 0 },
+      { q: "Secara geografis, Indonesia terletak di antara dua benua, yaitu ....", options: ["Asia dan Australia", "Asia dan Eropa", "Australia dan Afrika", "Eropa dan Amerika"], ans: 0 },
+      { q: "Dua samudra yang mengapit wilayah Indonesia adalah ....", options: ["Samudra Hindia dan Samudra Pasifik", "Samudra Atlantik dan Samudra Hindia", "Samudra Arktik dan Samudra Pasifik", "Samudra Atlantik dan Samudra Arktik"], ans: 0 },
+      { q: "Garis khatulistiwa yang melewati wilayah Indonesia menyebabkan Indonesia memiliki iklim ....", options: ["tropis", "subtropis", "dingin", "sedang"], ans: 0 },
+      { q: "Indonesia mendapat julukan Zamrud Khatulistiwa karena ....", options: ["memiliki hutan hujan tropis yang luas dan berwarna hijau", "memiliki banyak bangunan berwarna hijau", "seluruh wilayahnya tertutup salju", "memiliki banyak tambang emas"], ans: 0 },
+      { q: "Berikut ini yang merupakan contoh wilayah daratan adalah ....", options: ["pulau dan pegunungan", "laut dan selat", "samudra dan danau", "sungai dan samudra"], ans: 0 },
+      { q: "Warna biru pada peta umumnya digunakan untuk menggambarkan ....", options: ["wilayah perairan", "wilayah pegunungan", "wilayah dataran tinggi", "wilayah hutan"], ans: 0 },
+      { q: "Berikut yang termasuk ciri negara maritim adalah ....", options: ["memiliki wilayah laut yang luas", "tidak memiliki pelabuhan", "semua penduduknya bertani", "tidak memiliki kapal"], ans: 0 },
+      { q: "Ciri utama negara agraris adalah ....", options: ["penduduknya bergantung pada pertanian", "banyaknya industri besar", "wilayahnya hanya terdiri dari laut", "semua masyarakat bekerja di kota"], ans: 0 },
+      { q: "Hasil laut yang terkenal adalah ....", options: ["garam dan ikan", "gandum", "emas", "kapas"], ans: 0 },
+      { q: "Segala sesuatu yang harus dipenuhi manusia agar dapat hidup dengan baik disebut ....", options: ["kebutuhan", "keinginan", "pekerjaan", "kegiatan"], ans: 0 },
+      { q: "Berikut ini yang termasuk kebutuhan primer adalah ....", options: ["pakaian", "mobil mewah", "liburan keluar negeri", "perhiasan"], ans: 0 },
+      { q: "Kegiatan menghasilkan barang atau jasa disebut ....", options: ["produksi", "distribusi", "konsumsi", "transportasi"], ans: 0 },
+      { q: "Kegiatan menyalurkan barang dari produsen kepada konsumen disebut ....", options: ["distribusi", "produksi", "konsumsi", "promosi"], ans: 0 },
+      { q: "Kegiatan menggunakan atau memakai barang dan jasa disebut ....", options: ["konsumsi", "produksi", "promosi", "distribusi"], ans: 0 },
+      { q: "Ibu membeli sayuran di pasar untuk dimasak di rumah. Kegiatan ibu tersebut termasuk ....", options: ["konsumsi", "produksi", "perdagangan", "distribusi"], ans: 0 },
+      { q: "Berikut yang termasuk kegiatan produksi adalah ....", options: ["membuat barang", "membeli barang", "menjual barang", "memakai barang"], ans: 0 },
+      { q: "Contoh kebutuhan sekunder adalah ....", options: ["ponsel mahal", "rumah tinggal", "makanan pokok", "seragam sekolah"], ans: 0 },
+      { q: "Sikap pelaku ekonomi yang bijak adalah ....", options: ["membeli barang sesuai kebutuhan", "membeli semua barang tanpa berpikir", "membeli barang karena tren", "membeli barang mahal"], ans: 0 },
+      { q: "Salah satu dampak negatif kegiatan konsumsi yang tidak dikelola dengan baik adalah ....", options: ["menumpuknya sampah", "meningkatnya kebersihan lingkungan", "bertambahnya sumber daya alam", "berkurangnya pencemaran"], ans: 0 },
+      { q: "Hubungan timbal balik antara makhluk hidup dengan lingkungan tempat tinggalnya disebut ....", options: ["ekosistem", "populasi", "komunitas", "individu"], ans: 0 },
+      { q: "Komponen ekosistem yang terdiri atas makhluk hidup disebut ....", options: ["biotik", "abiotik", "atmosfer", "mineral"], ans: 0 },
+      { q: "Berikut ini yang termasuk komponen abiotik adalah ....", options: ["air, tanah, dan sinar matahari", "rumput, pohon, dan bunga", "ikan, katak, dan ular", "manusia, sapi, dan kambing"], ans: 0 },
+      { q: "Seekor kupu-kupu yang hidup di taman termasuk contoh ....", options: ["individu", "komunitas", "populasi", "ekosistem"], ans: 0 },
+      { q: "Sekumpulan ikan sejenis yang hidup bersama di sebuah kolam disebut ....", options: ["populasi", "individu", "habitat", "ekosistem"], ans: 0 },
+      { q: "Hewan yang memakan tumbuhan disebut ....", options: ["herbivora", "karnivora", "omnivora", "pengurai"], ans: 0 },
+      { q: "Di bawah ini yang merupakan interaksi antara komponen biotik dan abiotik adalah ....", options: ["tumbuhan melakukan fotosintesis menggunakan cahaya", "kucing bermain dengan anjing", "manusia berbicara dengan temannya", "ikan memangsa serangga"], ans: 0 },
+      { q: "Dalam rantai makanan sawah (padi → tikus → ular → elang), ular berperan sebagai ....", options: ["konsumen II", "produsen", "konsumen I", "konsumen III"], ans: 0 },
+      { q: "Contoh produsen dalam ekosistem adalah ....", options: ["rumput", "kucing", "katak", "elang"], ans: 0 },
+      { q: "Jaring-jaring makanan terbentuk dari ....", options: ["rantai makanan yang saling berhubungan", "rantai makanan yang berdiri sendiri", "simbiosis mutualisme", "hubungan antara pengurai"], ans: 0 },
+      { q: "Salah satu cara menjaga keseimbangan ekosistem adalah ....", options: ["melakukan reboisasi dan menjaga habitat hewan", "membuang limbah ke sungai", "membakar hutan", "menangkap hewan langka"], ans: 0 },
+      { q: "Air merupakan kebutuhan penting bagi makhluk hidup karena ....", options: ["dibutuhkan untuk berbagai aktivitas dan proses kehidupan", "hanya digunakan untuk mencuci", "hanya dibutuhkan oleh manusia", "tidak memiliki manfaat bagi tumbuhan"], ans: 0 },
+      { q: "Air di bumi mengalir dari tempat ....", options: ["tinggi menuju tempat yang lebih rendah", "rendah menuju tempat yang lebih tinggi", "datar menuju tempat tinggi", "rendah menuju tempat datar saja"], ans: 0 },
+      { q: "Air hujan yang mengalir melalui selokan kemudian menuju sungai dan akhirnya ke laut merupakan contoh ....", options: ["pergerakan air dari tempat tinggi ke tempat rendah", "air mengalir menuju tempat yang lebih tinggi", "air menghilang dari bumi", "air berubah menjadi es"], ans: 0 },
+      { q: "Perputaran air secara terus-menerus dari bumi ke atmosfer dan kembali lagi ke bumi disebut ....", options: ["siklus air", "pengendapan tanah", "siklus batuan", "fotosintesis"], ans: 0 },
+      { q: "Proses penguapan air di permukaan bumi akibat panas matahari disebut ....", options: ["evaporasi", "presipitasi", "kondensasi", "infiltrasi"], ans: 0 },
+      { q: "Uap air yang berubah menjadi titik-titik air dan membentuk awan disebut ....", options: ["kondensasi", "evaporasi", "infiltrasi", "transpirasi"], ans: 0 },
+      { q: "Peristiwa jatuhnya air dari awan ke permukaan bumi dalam bentuk hujan disebut ....", options: ["presipitasi", "evaporasi", "transpirasi", "kondensasi"], ans: 0 },
+      { q: "Salah satu penyebab berkurangnya ketersediaan air bersih adalah ....", options: ["pencemaran air oleh limbah", "penanaman pohon", "penghematan penggunaan air", "pembuatan daerah resapan air"], ans: 0 },
+      { q: "Berikut ini yang merupakan syarat air aman untuk digunakan adalah ....", options: ["tidak berbau, tidak berwarna, dan tidak berasa", "berwarna keruh dan berbau", "mengandung bahan kimia berbahaya", "memiliki banyak endapan kotoran"], ans: 0 }
+    ]
+  },
+
+  bindo5: {
+    title: "Latihan Soal Bahasa Indonesia — Kelas V",
+    questions: [
+      { q: "Puisi yang setiap awal barisnya dibentuk dari rangkaian huruf yang memberi makna atau pesan puisi disebut ....", options: ["akrostik", "arsitek", "mantra", "makna"], ans: 0 },
+      { q: "\"Rina adalah anak yang ramah dan suka membantu teman.\" Sifat Rina berdasarkan kalimat di atas adalah ....", options: ["ramah dan suka menolong", "sombong", "pemarah", "pemalu"], ans: 0 },
+      { q: "Setiap orang memiliki kelebihan dan kekurangan. Oleh karena itu, kita harus ....", options: ["bersyukur dan terus belajar", "menutupi semua kekurangan", "menyombongkan kelebihan", "merendahkan orang lain"], ans: 0 },
+      { q: "Pengertian dari sinonim adalah ....", options: ["persamaan makna kata", "perbedaan makna kata", "perubahan makna kata", "arti dari makna"], ans: 0 },
+      { q: "Kata \"cerdas\" memiliki sinonim ....", options: ["pintar", "lucu", "rajin", "bodoh"], ans: 0 },
+      { q: "Kata \"marah\" bersinonim dengan ....", options: ["kesal", "ramah", "gembira", "tenang"], ans: 0 },
+      { q: "Pengertian dari antonim adalah ....", options: ["perbedaan makna kata", "persamaan makna kata", "perubahan makna kata", "arti dari makna"], ans: 0 },
+      { q: "Antonim dari kata \"bersih\" adalah ....", options: ["kotor", "hemat", "rapi", "bau"], ans: 0 },
+      { q: "Kalimat berikut yang mengandung antonim adalah ....", options: ["Andi anak rajin sedangkan Budi anak malas", "Dina sangat cantik dan pintar", "hujan turun deras sejak pagi tadi", "ayah membeli buah dan sayur di pasar"], ans: 0 },
+      { q: "Ciri utama teks deskripsi saat mendeskripsikan seseorang adalah ....", options: ["menggambarkan ciri fisik, sifat, dan kebiasaan secara rinci", "berisi langkah-langkah membuat sesuatu", "memuat argumen dan pendapat penulis", "berisi dialog antar-tokoh dalam drama"], ans: 0 },
+      { q: "Penggunaan awalan <i>pe-</i> yang menyatakan makna sifat terdapat pada kata ....", options: ["pemaaf", "pelukis", "penggaris", "penyanyi"], ans: 0 },
+      { q: "Jika kata dasar <i>tulis</i> diberi awalan <i>pe-</i>, huruf pertama kata dasar tersebut luluh menjadi ....", options: ["penulis", "petulis", "pentulis", "pengtulis"], ans: 0 },
+      { q: "Jika kata dasar <i>sapu</i> diberi awalan <i>pe-</i>, bentuk kata berimbuhan yang tepat adalah ....", options: ["penyapu", "pesapu", "pengsapu", "pensapu"], ans: 0 },
+      { q: "Kalimat majemuk setara yang menyatakan hubungan sebab-akibat adalah ....", options: ["Dika tidak masuk sekolah karena sedang sakit demam.", "Adik suka menggambar, sedangkan kakak suka bernyanyi.", "Kamu boleh memilih membaca buku atau bermain catur.", "Ibu pergi ke pasar dan ayah berangkat ke kantor."], ans: 0 },
+      { q: "Konjungsi yang tepat untuk melengkapi kalimat berikut: \"Sinta rajin berlatih menari, ... ia berhasil memenangkan lomba.\" adalah ....", options: ["sehingga", "melainkan", "tetapi", "atau"], ans: 0 },
+      { q: "Unsur intrinsik cerita yang berkaitan dengan waktu, tempat, dan suasana terjadinya peristiwa disebut ....", options: ["latar", "alur", "tema", "amanat"], ans: 0 },
+      { q: "Pesan moral atau pelajaran berharga yang ingin disampaikan pengarang kepada pembaca melalui cerita disebut ....", options: ["amanat", "penokohan", "sudut pandang", "tokoh"], ans: 0 },
+      { q: "Tahapan awal pembuatan buku adalah ....", options: ["menulis naskah", "mencetak sampul", "menyunting naskah", "menjilid buku"], ans: 0 },
+      { q: "Bagian depan buku yang memuat judul buku, nama penulis, nama penerbit, dan ilustrasi sampul disebut ....", options: ["cover (sampul buku)", "daftar isi", "kesimpulan", "gambar"], ans: 0 },
+      { q: "Orang yang bertugas membuat gambar atau ilustrasi untuk memperjelas isi cerita dalam sebuah buku disebut ....", options: ["ilustrator", "editor", "penerbit", "pencetak"], ans: 0 },
+      { q: "Proses memeriksa dan memperbaiki tulisan dalam buku disebut ....", options: ["menyunting", "menulis", "mencetak", "menjilid"], ans: 0 },
+      { q: "Bacaan dengan gambar dan penjelasan singkat yang berbentuk panel cerita disebut ....", options: ["komik", "novel", "ensiklopedia", "brosur"], ans: 0 },
+      { q: "Majas metafora digunakan untuk ....", options: ["membandingkan dua hal tanpa kata pembanding", "menyindir sesuatu secara halus", "membandingkan dengan kata \"seperti\"", "menyebutkan ciri benda"], ans: 0 },
+      { q: "Kalimat yang menggunakan majas metafora adalah ....", options: ["Nama penyanyi itu sedang naik daun setelah lagunya viral.", "Penyanyi itu sering tampil di televisi.", "Penyanyi itu berlatih vokal setiap hari.", "Penyanyi itu memiliki suara yang merdu."], ans: 0 },
+      { q: "\"Ayah bekerja banting tulang untuk mencukupi kebutuhan rumah tangga.\" Makna ungkapan <i>banting tulang</i> adalah ....", options: ["kerja keras", "kerja semaunya", "kerja malas-malasan", "kerja paruh waktu"], ans: 0 },
+      { q: "Teks yang berisi langkah-langkah atau tahapan yang harus dilakukan secara berurutan untuk melakukan sesuatu disebut teks ....", options: ["prosedur", "deskripsi", "narasi", "eksplanasi"], ans: 0 },
+      { q: "Kata dasar <i>potong</i> jika mendapat awalan <i>me-</i> akan berubah menjadi ....", options: ["memotong", "mepotong", "menpotong", "mengpotong"], ans: 0 },
+      { q: "Awalan <i>me-</i> pada kata <i>menggambar</i> memiliki makna ....", options: ["melakukan suatu pekerjaan", "menjadi seperti", "menuju ke suatu tempat", "mencari sesuatu"], ans: 0 },
+      { q: "Pasangan kata yang tepat hasil dari imbuhan <i>me-</i> adalah ....", options: ["tulis - menulis", "baca - mebaca", "sapu - mensapu", "gambar - megambar"], ans: 0 },
+      { q: "Struktur utama yang harus ada dalam sebuah teks prosedur pembuatan karya adalah ....", options: ["tujuan, alat dan bahan, langkah-langkah", "orientasi, komplikasi, resolusi", "pernyataan umum, deretan penjelas, kesimpulan", "pembukaan, isi, penutup surat"], ans: 0 },
+      { q: "Akhiran <i>-lah</i> dan <i>-kan</i> pada teks prosedur umumnya digunakan untuk membentuk kalimat ....", options: ["perintah", "tanya", "berita", "larangan"], ans: 0 },
+      { q: "Contoh kalimat perintah yang menggunakan akhiran <i>-kan</i> dalam teks prosedur membuat kerajinan adalah ....", options: ["Siapkan kertas origami berwarna-warni!", "Adik sedang melipat kertas menjadi bentuk burung.", "Kertas origami sangat mudah ditemukan di toko buku.", "Mengapa kita harus melipat kertas itu?"], ans: 0 },
+      { q: "Jika kata dasar <i>lipat</i> diberi awalan <i>me-</i> dan akhiran <i>-kan</i>, kata yang terbentuk adalah ....", options: ["melipatkan", "melipat", "lipatkan", "terlipat"], ans: 0 },
+      { q: "Hobi adalah kegiatan yang dilakukan seseorang karena ....", options: ["kesenangan pribadi", "tuntutan pekerjaan", "permintaan orang tua", "kebutuhan"], ans: 0 },
+      { q: "Berikut ini yang termasuk hobi adalah ....", options: ["bermain sepak bola", "mencuci piring setiap hari", "mengerjakan PR", "menyapu"], ans: 0 },
+      { q: "Salah satu manfaat memiliki hobi adalah ....", options: ["melatih keterampilan dan kesabaran", "menghabiskan waktu tanpa hasil", "membuat hidup lebih membosankan", "menjadi bosan setiap hari"], ans: 0 },
+      { q: "Salah satu contoh hobi yang dapat melatih kesabaran adalah ....", options: ["melukis dengan detail", "memasak", "menonton televisi", "membaca"], ans: 0 },
+      { q: "Berikut yang dimaksud dengan infografik adalah ....", options: ["penyajian informasi dalam bentuk visual dan teks", "gambar hiasan dalam buku", "teks narasi dengan ilusi", "poster iklan yang berwarna"], ans: 0 },
+      { q: "Saat membuat infografik tentang hobi memancing, informasi yang perlu ditampilkan adalah ....", options: ["langkah memancing dan alat", "iklan tempat wisata", "sejarah alat pancing", "jumlah ikan di laut"], ans: 0 },
+      { q: "\"Bima anak yang ringan tangan kepada teman-temannya.\" Makna ungkapan <i>ringan tangan</i> adalah ....", options: ["suka menolong", "cepat marah", "malas bekerja", "suka memukul"], ans: 0 }
+    ]
+  },
+
+  bta5: {
+    title: "Latihan Soal Mulok BTA — Kelas V",
+    questions: [
+      { q: "Qalqalah menurut bahasa artinya ....", options: ["memantul", "dengung", "jelas", "samar"], ans: 0 },
+      { q: "Jumlah huruf qalqalah ada ....", options: ["5", "7", "6", "4"], ans: 0 },
+      { q: "Qalqalah dibagi menjadi ... macam.", options: ["2", "4", "3", "5"], ans: 0 },
+      { q: "Huruf qalqalah pada ayat <span class='arab'>يَتِيمًا ذَا مَقْرَبَةٍ</span> adalah ....", options: ["<span class='arab-opt'>ق</span>", "<span class='arab-opt'>ب</span>", "<span class='arab-opt'>م</span>", "<span class='arab-opt'>د</span>"], ans: 0 },
+      { q: "Apabila huruf qalqalah berharakat sukun terletak di tengah kata disebut qalqalah ....", options: ["sugra", "ashgar", "kubra", "akbar"], ans: 0 },
+      { q: "Bacaan qalqalah yang pantulan hurufnya mendekati suara \"o\" terdapat pada huruf ....", options: ["<span class='arab-opt'>ط ق</span>", "<span class='arab-opt'>ب د</span>", "<span class='arab-opt'>ب ط</span>", "<span class='arab-opt'>ق ب</span>"], ans: 0 },
+      { q: "Apabila huruf qalqalah mati karena waqaf terletak di akhir ayat disebut qalqalah ....", options: ["kubra", "akbar", "ashgar", "sugra"], ans: 0 },
+      { q: "Lafal <span class='arab'>لَن يَقْدِرَ</span> merupakan bacaan yang mengandung qalqalah ....", options: ["sugra", "ashgar", "akbar", "kubra"], ans: 0 },
+      { q: "Lafal <span class='arab'>وَالْيَوْمِ الْمَوْعُودِ</span> merupakan bacaan yang mengandung qalqalah ....", options: ["kubra", "ashgar", "akbar", "sugra"], ans: 0 },
+      { q: "Lafal <span class='arab'>وَمَا وَسَقَ</span> adalah bacaan yang mengandung qalqalah ....", options: ["kubra", "sugra", "ashgar", "akbar"], ans: 0 },
+      { q: "Surah Az-Zalzalah artinya ....", options: ["guncangan", "hari kiamat", "gempa dahsyat", "kehancuran"], ans: 0 },
+      { q: "Yang tidak termasuk bacaan surah Az-Zalzalah adalah ....", options: ["<span class='arab-opt'>فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ</span>", "<span class='arab-opt'>وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا</span>", "<span class='arab-opt'>بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا</span>", "<span class='arab-opt'>يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا</span>"], ans: 0 },
+      { q: "Contoh kiamat kecil dalam kehidupan sehari-hari adalah ....", options: ["tsunami", "sakit yang parah", "kalah bertanding", "nilai ujian turun"], ans: 0 },
+      { q: "Surah Az-Zalzalah menjelaskan kejadian hari ....", options: ["kiamat", "jum'at", "sial", "kematian"], ans: 0 },
+      { q: "Bacaan <span class='arab'>يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا</span> mengandung hukum bacaan ....", options: ["ikhfa", "idgham", "izhar", "idgham bighunnah"], ans: 0 },
+      { q: "Kehidupan alam semesta ini fana. Fana artinya ....", options: ["rusak", "selamanya", "abadi", "pergantian"], ans: 0 },
+      { q: "Lanjutan bacaan <span class='arab'>يَوْمَئِذٍ يَصْدُرُ النَّاسُ أَشْتَاتًا ...</span> adalah ....", options: ["<span class='arab-opt'>لِّيُرَوْا أَعْمَالَهُمْ</span>", "<span class='arab-opt'>بِأَنَّ رَبَّكَ</span>", "<span class='arab-opt'>خَيْرًا يَرَهُ</span>", "<span class='arab-opt'>مِثْقَالَ ذَرَّةٍ</span>"], ans: 0 },
+      { q: "Semua perbuatan manusia akan dipertanggungjawabkan di ....", options: ["akhirat", "dunia", "waktu sakit", "hari tua"], ans: 0 },
+      { q: "Bacaan <span class='arab'>بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا</span> adalah surah Az-Zalzalah ayat ke ....", options: ["5", "4", "3", "2"], ans: 0 },
+      { q: "Arti dari lafal <span class='arab'>أَخْبَارَهَا</span> pada surah Az-Zalzalah ayat 4 adalah ....", options: ["beritanya (kabar)", "guncangannya", "bebannya", "seberat"], ans: 0 },
+      { q: "Syafawi artinya ....", options: ["bibir", "hidung", "jelas", "samar"], ans: 0 },
+      { q: "Izhar artinya ....", options: ["jelas", "dengung", "bibir", "samar"], ans: 0 },
+      { q: "Hukum bacaan mim sukun yang terdapat pada ayat <span class='arab'>أُولَٰئِكَ هُمْ شَرُّ الْبَرِيَّةِ</span> adalah ....", options: ["izhar syafawi", "ikhfa syafawi", "idgham mimi", "idgham bigunnah"], ans: 0 },
+      { q: "Lafal <span class='arab'>إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ</span> mengandung hukum bacaan ....", options: ["idgam mimi", "izhar halqi", "ikhfa syafawi", "idgham bigunnah"], ans: 0 },
+      { q: "Hukum mim sukun (<span class='arab-opt'>مْ</span>) dibagi dalam ... macam.", options: ["3", "4", "5", "6"], ans: 0 },
+      { q: "Hukum bacaan yang tidak termasuk hukum mim sukun adalah ....", options: ["idgam bigunnah", "izhar syafawi", "ikhfa syafawi", "idgam mimi"], ans: 0 },
+      { q: "Salah satu hukum bacaan mim sukun adalah ikhfa syafawi. Arti ikhfa adalah ....", options: ["samar", "jelas", "bibir", "terang"], ans: 0 },
+      { q: "Apabila mim sukun (<span class='arab-opt'>مْ</span>) bertemu dengan huruf ba (<span class='arab-opt'>ب</span>) disebut ....", options: ["ikhfa syafawi", "idgam mimi", "izhar syafawi", "idgam bigunnah"], ans: 0 },
+      { q: "Apabila mim sukun (<span class='arab-opt'>مْ</span>) bertemu dengan huruf mim (<span class='arab-opt'>م</span>) disebut ....", options: ["idgam mimi", "idgam bigunnah", "izhar syafawi", "ikhfa syafawi"], ans: 0 },
+      { q: "Apabila mim sukun (<span class='arab-opt'>مْ</span>) bertemu dengan huruf hijaiyah selain mim (<span class='arab-opt'>م</span>) dan ba (<span class='arab-opt'>ب</span>), maka disebut ....", options: ["izhar syafawi", "idgam bigunnah", "ikhfa syafawi", "idgam mimi"], ans: 0 },
+      { q: "Kata <i>al-bayyinah</i> artinya ....", options: ["keterangan yang jelas", "keguncangan", "orang Yahudi", "orang Nasrani"], ans: 0 },
+      { q: "Bacaan <span class='arab'>فِيهَا كُتُبٌ قَيِّمَةٌ</span> adalah surah Al-Bayyinah ayat ke ....", options: ["3", "5", "4", "2"], ans: 0 },
+      { q: "Surah Al-Bayyinah tergolong surah Madaniah karena ....", options: ["diturunkan sesudah Nabi Muhammad saw. hijrah ke Madinah", "diturunkan pada waktu Nabi Muhammad saw. lahir", "diturunkan pada waktu Nabi Muhammad saw. hijrah", "diturunkan sebelum Nabi Muhammad saw. hijrah ke Madinah"], ans: 0 },
+      { q: "Surah Al-Bayyinah menjelaskan tentang sikap orang ....", options: ["Yahudi, Nasrani dan orang musyrik terhadap ajaran Nabi Muhammad saw.", "Yahudi dalam menerima ajaran Nabi Muhammad saw.", "musyrik yang tidak menyembah Allah", "Arab dalam menerima dan menolak ajakan Nabi Muhammad saw."], ans: 0 },
+      { q: "Bacaan <span class='arab'>أُولَٰئِكَ هُمْ خَيْرُ الْبَرِيَّةِ</span> mengandung hukum bacaan ....", options: ["izhar syafawi", "ikhfa syafawi", "idgam mimi", "idgam bigunnah"], ans: 0 },
+      { q: "Lafal <span class='arab'>مِنْ أَهْلِ الْكِتَابِ</span> mengandung hukum bacaan ....", options: ["izhar", "iqlab", "idgam", "ikhfa"], ans: 0 },
+      { q: "Dalam beribadah kepada Allah Swt., kita harus ....", options: ["ikhlas", "tunggu perintah", "meminta balasan", "pandai"], ans: 0 },
+      { q: "Kata yang memiliki arti orang-orang kafir adalah ....", options: ["<span class='arab-opt'>كَفَرُوا</span>", "<span class='arab-opt'>آمَنُوا</span>", "<span class='arab-opt'>وَالْمُشْرِكِينَ</span>", "<span class='arab-opt'>الْكِتَابِ</span>"], ans: 0 },
+      { q: "Kata yang memiliki arti orang-orang musyrik adalah ....", options: ["<span class='arab-opt'>وَالْمُشْرِكِينَ</span>", "<span class='arab-opt'>آمَنُوا</span>", "<span class='arab-opt'>كَفَرُوا</span>", "<span class='arab-opt'>الْكِتَابِ</span>"], ans: 0 },
+      { q: "Arti kalimat <span class='arab'>وَيُقِيمُوا الصَّلَاةَ</span> adalah ....", options: ["menegakkan salat", "menunaikan zakat", "puasa Ramadan", "membaca Al-Qur'an"], ans: 0 }
+    ]
+  },
+
+  barab5: {
+    title: "Latihan Soal Bahasa Arab — Kelas V",
+    questions: [
+      { q: "Kata tunjuk yang tepat untuk kata benda muannats <span class='arab'>... عَيْنٌ</span> (mata) adalah ....", options: ["<span class='arab-opt'>هٰذِهِ</span>", "<span class='arab-opt'>هٰذَا</span>", "<span class='arab-opt'>ذٰلِكَ</span>", "<span class='arab-opt'>هُوَ</span>"], ans: 0 },
+      { q: "Anggota tubuh yang berpasangan dan termasuk muannats setelah kata <span class='arab'>هٰذِهِ ...</span> adalah ....", options: ["<span class='arab-opt'>عَيْنٌ</span>", "<span class='arab-opt'>شَعْرٌ</span>", "<span class='arab-opt'>أَنْفٌ</span>", "<span class='arab-opt'>رَأْسٌ</span>"], ans: 0 },
+      { q: "Kata benda mudzakkar yang tepat untuk melengkapi <span class='arab'>هٰذَا ...</span> (rambut) adalah ....", options: ["<span class='arab-opt'>شَعْرٌ</span>", "<span class='arab-opt'>شَفَةٌ</span>", "<span class='arab-opt'>عَيْنٌ</span>", "<span class='arab-opt'>أُذُنٌ</span>"], ans: 0 },
+      { q: "Bahasa Arab dari \"hidung\" untuk melengkapi kalimat <span class='arab'>هٰذَا ...</span> adalah ....", options: ["<span class='arab-opt'>أَنْفٌ</span>", "<span class='arab-opt'>رِجْلٌ</span>", "<span class='arab-opt'>سِنٌّ</span>", "<span class='arab-opt'>يَدٌ</span>"], ans: 0 },
+      { q: "Bahasa Arab dari \"kepala\" untuk melengkapi kalimat <span class='arab'>هٰذَا ...</span> adalah ....", options: ["<span class='arab-opt'>رَأْسٌ</span>", "<span class='arab-opt'>أُذُنٌ</span>", "<span class='arab-opt'>رِجْلٌ</span>", "<span class='arab-opt'>عَيْنٌ</span>"], ans: 0 },
+      { q: "Bahasa Arab dari \"gigi\" untuk melengkapi kalimat <span class='arab'>هٰذَا ...</span> adalah ....", options: ["<span class='arab-opt'>سِنٌّ</span>", "<span class='arab-opt'>رِجْلٌ</span>", "<span class='arab-opt'>أُذُنٌ</span>", "<span class='arab-opt'>شَفَةٌ</span>"], ans: 0 },
+      { q: "Anggota tubuh yang berjumlah dua (telinga) menggunakan kata tunjuk <span class='arab'>هٰذِهِ ...</span> yaitu ....", options: ["<span class='arab-opt'>أُذُنٌ</span>", "<span class='arab-opt'>أَنْفٌ</span>", "<span class='arab-opt'>عُنُقٌ</span>", "<span class='arab-opt'>رَأْسٌ</span>"], ans: 0 },
+      { q: "Anggota tubuh (tangan) yang tepat setelah kata <span class='arab'>هٰذِهِ ...</span> adalah ....", options: ["<span class='arab-opt'>يَدٌ</span>", "<span class='arab-opt'>أَنْفٌ</span>", "<span class='arab-opt'>رَأْسٌ</span>", "<span class='arab-opt'>شَعْرٌ</span>"], ans: 0 },
+      { q: "Bahasa Arab dari \"lidah\" untuk melengkapi kalimat <span class='arab'>هٰذَا ...</span> adalah ....", options: ["<span class='arab-opt'>لِسَانٌ</span>", "<span class='arab-opt'>عَيْنٌ</span>", "<span class='arab-opt'>رِجْلٌ</span>", "<span class='arab-opt'>يَدٌ</span>"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>عُنُقٌ</span> adalah ....", options: ["leher", "lutut", "wajah", "mulut"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>وَجْهٌ</span> adalah ....", options: ["wajah", "mulut", "leher", "lutut"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>رُكْبَةٌ</span> adalah ....", options: ["lutut", "mulut", "leher", "wajah"], ans: 0 },
+      { q: "Kata tunjuk jarak dekat yang tepat untuk kata muannats <span class='arab'>... جَبْهَةٌ</span> (dahi) adalah ....", options: ["<span class='arab-opt'>هٰذِهِ</span>", "<span class='arab-opt'>هٰذَا</span>", "<span class='arab-opt'>ذٰلِكَ</span>", "<span class='arab-opt'>الَّذِي</span>"], ans: 0 },
+      { q: "Kata tunjuk jarak jauh yang tepat untuk kata mudzakkar <span class='arab'>... مِرْفَقٌ</span> (siku) adalah ....", options: ["<span class='arab-opt'>ذٰلِكَ</span>", "<span class='arab-opt'>تِلْكَ</span>", "<span class='arab-opt'>هٰذِهِ</span>", "<span class='arab-opt'>هِيَ</span>"], ans: 0 },
+      { q: "Kata tunjuk yang tepat untuk kata <span class='arab'>... يَدٌ</span> (tangan) adalah ....", options: ["<span class='arab-opt'>هٰذِهِ</span>", "<span class='arab-opt'>هٰذَا</span>", "<span class='arab-opt'>ذٰلِكَ</span>", "<span class='arab-opt'>الَّذِي</span>"], ans: 0 },
+      { q: "Kata tunjuk yang tepat untuk kata <span class='arab'>... أُذُنٌ</span> (telinga) adalah ....", options: ["<span class='arab-opt'>هٰذِهِ</span>", "<span class='arab-opt'>هٰذَا</span>", "<span class='arab-opt'>ذٰلِكَ</span>", "<span class='arab-opt'>الَّذِي</span>"], ans: 0 },
+      { q: "Kata benda muannats yang tepat setelah <span class='arab'>تِلْكَ ...</span> (bibir) adalah ....", options: ["<span class='arab-opt'>شَفَةٌ</span>", "<span class='arab-opt'>شَعْرٌ</span>", "<span class='arab-opt'>رَأْسٌ</span>", "<span class='arab-opt'>أَنْفٌ</span>"], ans: 0 },
+      { q: "Kata benda mudzakkar yang tepat setelah <span class='arab'>ذٰلِكَ ...</span> (kepala) adalah ....", options: ["<span class='arab-opt'>رَأْسٌ</span>", "<span class='arab-opt'>شَفَةٌ</span>", "<span class='arab-opt'>أُذُنٌ</span>", "<span class='arab-opt'>رُكْبَةٌ</span>"], ans: 0 },
+      { q: "Bahasa Arab dari \"lengan\" yang termasuk mudzakkar setelah <span class='arab'>هٰذَا ...</span> adalah ....", options: ["<span class='arab-opt'>ذِرَاعٌ</span>", "<span class='arab-opt'>يَدٌ</span>", "<span class='arab-opt'>رِجْلٌ</span>", "<span class='arab-opt'>عَيْنٌ</span>"], ans: 0 },
+      { q: "Anggota tubuh mudzakkar yang tepat setelah <span class='arab'>ذٰلِكَ ...</span> adalah ....", options: ["<span class='arab-opt'>ذِرَاعٌ</span>", "<span class='arab-opt'>يَدٌ</span>", "<span class='arab-opt'>رِجْلٌ</span>", "<span class='arab-opt'>أُذُنٌ</span>"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>طَيْرٌ</span> adalah ....", options: ["burung", "kera", "jerapah", "gajah"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>فِيْلٌ</span> adalah ....", options: ["gajah", "kera", "jerapah", "burung"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>زَرَافَةٌ</span> adalah ....", options: ["jerapah", "kera", "burung", "gajah"], ans: 0 },
+      { q: "Bahasa Arab dari \"Rusa\" adalah ....", options: ["<span class='arab-opt'>غَزَالٌ</span>", "<span class='arab-opt'>حِصَانٌ</span>", "<span class='arab-opt'>جَمَلٌ</span>", "<span class='arab-opt'>سُلَحْفَاةٌ</span>"], ans: 0 },
+      { q: "Bahasa Arab dari \"Unta\" adalah ....", options: ["<span class='arab-opt'>جَمَلٌ</span>", "<span class='arab-opt'>حِصَانٌ</span>", "<span class='arab-opt'>سُلَحْفَاةٌ</span>", "<span class='arab-opt'>غَزَالٌ</span>"], ans: 0 },
+      { q: "Bahasa Arab dari \"Kura-kura\" adalah ....", options: ["<span class='arab-opt'>سُلَحْفَاةٌ</span>", "<span class='arab-opt'>جَمَلٌ</span>", "<span class='arab-opt'>غَزَالٌ</span>", "<span class='arab-opt'>حِصَانٌ</span>"], ans: 0 },
+      { q: "Kata sifat (khabar mudzakkar) yang tepat untuk <span class='arab'>تِمْسَاحٌ ...</span> (buaya itu panjang) adalah ....", options: ["<span class='arab-opt'>طَوِيْلٌ</span>", "<span class='arab-opt'>صَغِيْرَةٌ</span>", "<span class='arab-opt'>كَبِيْرَةٌ</span>", "<span class='arab-opt'>وَاسِعَةٌ</span>"], ans: 0 },
+      { q: "Kata sifat (khabar muannats) yang tepat untuk <span class='arab'>دَجَاجَةٌ ...</span> (ayam betina itu kecil) adalah ....", options: ["<span class='arab-opt'>صَغِيْرَةٌ</span>", "<span class='arab-opt'>كَبِيْرٌ</span>", "<span class='arab-opt'>صَغِيْرٌ</span>", "<span class='arab-opt'>وَاسِعٌ</span>"], ans: 0 },
+      { q: "Kata sifat (khabar mudzakkar) yang tepat untuk <span class='arab'>أَسَدٌ ...</span> (singa itu besar) adalah ....", options: ["<span class='arab-opt'>كَبِيْرٌ</span>", "<span class='arab-opt'>جَمِيْلَةٌ</span>", "<span class='arab-opt'>طَوِيْلَةٌ</span>", "<span class='arab-opt'>صَغِيْرَةٌ</span>"], ans: 0 },
+      { q: "Kata sifat (khabar muannats) yang tepat untuk <span class='arab'>سُلَحْفَاةٌ ...</span> (kura-kura itu kecil) adalah ....", options: ["<span class='arab-opt'>صَغِيْرَةٌ</span>", "<span class='arab-opt'>كَبِيْرٌ</span>", "<span class='arab-opt'>صَغِيْرٌ</span>", "<span class='arab-opt'>وَاسِعٌ</span>"], ans: 0 },
+      { q: "Kata yang tepat untuk melengkapi <span class='arab'>فِيْلٌ ... طَوِيْلٌ</span> (gajah, hidungnya panjang) adalah ....", options: ["<span class='arab-opt'>أَنْفُهُ</span>", "<span class='arab-opt'>أَنْفُهَا</span>", "<span class='arab-opt'>أَنْفُهُمْ</span>", "<span class='arab-opt'>أَنْفٌ</span>"], ans: 0 },
+      { q: "Kata yang tepat untuk melengkapi <span class='arab'>زَرَافَةٌ ... طَوِيْلَةٌ</span> (jerapah, lehernya panjang) adalah ....", options: ["<span class='arab-opt'>عُنُقُهَا</span>", "<span class='arab-opt'>عُنُقٌ</span>", "<span class='arab-opt'>عُنُقُهُ</span>", "<span class='arab-opt'>عُنُقُهُمْ</span>"], ans: 0 },
+      { q: "Kata yang tepat untuk melengkapi <span class='arab'>فِيْلٌ ... كَبِيْرَةٌ</span> (gajah, telinganya besar) adalah ....", options: ["<span class='arab-opt'>أُذُنُهُ</span>", "<span class='arab-opt'>أُذُنُهَا</span>", "<span class='arab-opt'>أُذُنٌ</span>", "<span class='arab-opt'>أُذُنُهُمْ</span>"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>ضَيْفٌ</span> adalah ....", options: ["tamu", "tuan rumah", "kursi", "meja"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>مَكْتَبٌ</span> adalah ....", options: ["meja", "kursi", "tamu", "tuan rumah"], ans: 0 },
+      { q: "Arti dari kata <span class='arab'>كُرْسِيٌّ</span> adalah ....", options: ["kursi", "meja", "tuan rumah", "tamu"], ans: 0 },
+      { q: "Bahasa Arab dari \"gambar\" adalah ....", options: ["<span class='arab-opt'>صُوْرَةٌ</span>", "<span class='arab-opt'>مَكْتَبٌ</span>", "<span class='arab-opt'>كُرْسِيٌّ</span>", "<span class='arab-opt'>ضَيْفٌ</span>"], ans: 0 },
+      { q: "Pada kalimat <span class='arab'><u>اَلْوَلَدُ</u> نَشِيْطٌ</span>, kata yang bergaris bawah (<span class='arab-opt'>اَلْوَلَدُ</span>) berkedudukan sebagai ....", options: ["mubtada'", "khabar", "fi'il", "maf'ul"], ans: 0 },
+      { q: "Pada kalimat <span class='arab'>اَلْمَدْرَسَةُ <u>جَمِيْلَةٌ</u></span>, kata yang bergaris bawah (<span class='arab-opt'>جَمِيْلَةٌ</span>) berkedudukan sebagai ....", options: ["khabar", "mubtada'", "fi'il", "maf'ul"], ans: 0 },
+      { q: "Pada kalimat <span class='arab'><u>اَلْمَدْرَسَةُ</u> جَمِيْلَةٌ</span>, kata yang bergaris bawah (<span class='arab-opt'>اَلْمَدْرَسَةُ</span>) berkedudukan sebagai ....", options: ["mubtada'", "khabar", "fi'il", "maf'ul"], ans: 0 }
+    ]
+  },
+
+  bing5: {
+    title: "Latihan Soal Bahasa Inggris — Kelas V",
+    questions: [
+      { q: "Mother buys a ... of spinach at the traditional market.", options: ["bunch", "bottle", "glass", "slice"], ans: 0 },
+      { q: "Mother buys two ... of mangoes at the fruit stall.", options: ["kilos", "bars", "loaves", "cups"], ans: 0 },
+      { q: "Father drinks a ... of hot tea every morning.", options: ["cup", "bunch", "loaf", "bar"], ans: 0 },
+      { q: "Read the shopping list:<br>(1) 1 ... of bread<br>(2) 1 ... of chocolate<br>Which pair of quantifiers completes the list correctly?", options: ["loaf - bar", "glass - bottle", "bunch - cup", "slice - kilo"], ans: 0 },
+      { q: "Sinta wants to buy 2 bottles of cooking oil. How does she ask the shopkeeper?", options: ["\"I want two bottles of cooking oil, please.\"", "\"I want two bunches of cooking oil, please.\"", "\"I want two slices of cooking oil, please.\"", "\"I want two loaves of cooking oil, please.\""], ans: 0 },
+      { q: "Complete the dialogue:<br>Seller: \"How much sugar do you need?\"<br>Rina: \"I need a ... of sugar, please.\"", options: ["kilo", "glass", "slice", "bar"], ans: 0 },
+      { q: "Ayu has a recipe that requires 2 kilos of mangoes, 1 carton of milk, and 3 spoons of honey. At home, she already has 1 kilo of mangoes and 1 carton of milk, but no honey. What must Ayu buy at the store?", options: ["1 kilo of mangoes and 3 spoons of honey", "2 kilos of mangoes and 1 carton of milk", "1 carton of milk and 3 spoons of honey", "2 kilos of mangoes and 3 spoons of honey"], ans: 0 },
+      { q: "Which of the following is a countable noun?", options: ["Mango", "Water", "Sugar", "Milk"], ans: 0 },
+      { q: "Which of the following is an uncountable noun?", options: ["Oil", "Apple", "Banana", "Orange"], ans: 0 },
+      { q: "Rice, salt, and flour are examples of ... nouns.", options: ["uncountable", "plural", "countable", "singular"], ans: 0 },
+      { q: "Complete the question: \"How ... apples are there in the basket?\"", options: ["many", "much", "little", "any"], ans: 0 },
+      { q: "Complete the question: \"How ... water do you drink every day?\"", options: ["much", "many", "few", "several"], ans: 0 },
+      { q: "Which sentence is grammatically correct?", options: ["There are five bananas on the plate.", "I drink two milks every morning.", "She buys three sugars at the shop.", "We need four waters to cook rice."], ans: 0 },
+      { q: "Dika writes four sentences:<br>1. I have two mangoes.<br>2. She drinks a glass of water.<br>3. We buy three flours.<br>4. He eats five oranges.<br>Which sentence is incorrect because it puts a number directly before an uncountable noun?", options: ["Sentence 3", "Sentence 1", "Sentence 2", "Sentence 4"], ans: 0 },
+      { q: "Mother puts the clean plates ... the kitchen cabinet.", options: ["in", "under", "between", "behind"], ans: 0 },
+      { q: "The frying pan is hanging ... the wall near the stove.", options: ["on", "under", "inside", "between"], ans: 0 },
+      { q: "There is a spoon ... the fork and the knife on the dining table.", options: ["between", "under", "in", "inside"], ans: 0 },
+      { q: "Look at the clue: \"The trash bin is placed beneath the kitchen sink.\" Where is the trash bin?", options: ["Under the sink", "On the sink", "Inside the fridge", "Above the stove"], ans: 0 },
+      { q: "Read the sentence: \"The kettle is on the stove, and the ladle is next to the stove.\" Which kitchen tool is right beside the stove?", options: ["The ladle", "The kettle", "The blender", "The cutting board"], ans: 0 },
+      { q: "Complete the dialogue:<br>Mother: \"Where did you put the bowl?\"<br>Budi: \"I put it ... the table, right beside the pitcher.\"", options: ["on", "in", "under", "behind"], ans: 0 },
+      { q: "Rina is looking for the grater. Her mother says, \"It is not on the table, and it is not in the drawer. Look behind the rice cooker on the counter.\" Where should Rina look to find the grater?", options: ["Behind the rice cooker", "Inside the kitchen drawer", "Under the dining table", "In front of the refrigerator"], ans: 0 },
+      { q: "We use a sharp ... to slice onions and vegetables.", options: ["knife", "spoon", "glass", "plate"], ans: 0 },
+      { q: "Which of the following is a cooking utensil (tool)?", options: ["Frying pan", "Salt", "Pepper", "Sugar"], ans: 0 },
+      { q: "To make sweet iced tea, the ingredients we need are tea, sugar, water, and ....", options: ["ice cubes", "soap", "flour", "oil"], ans: 0 },
+      { q: "Read the cooking steps to make fried egg:<br>1. Crack the egg into the hot pan.<br>2. Heat some oil in a frying pan.<br>3. Serve the fried egg on a plate.<br>4. Fry the egg until it is cooked.<br>What is the correct order of the steps?", options: ["2-1-4-3", "1-2-3-4", "2-4-1-3", "4-2-1-3"], ans: 0 },
+      { q: "Which cooking verb means \"to mix ingredients together using a spoon or whisk\"?", options: ["Stir", "Peel", "Slice", "Boil"], ans: 0 },
+      { q: "Look at the recipe card:<br>Ingredients: 2 bananas, 1 glass of milk, 1 spoon of honey.<br>Tools: Blender, glass.<br>What is the main kitchen appliance needed to make this drink?", options: ["Blender", "Stove", "Oven", "Toaster"], ans: 0 },
+      { q: "Edo wants to make boiled noodles. When he turns on the stove, he realizes he cannot lift the hot noodles out of the boiling water without burning his hands. Which kitchen tool does he need right now?", options: ["A strainer or tongs", "A rolling pin", "A cutting board", "A peeler"], ans: 0 },
+      { q: "People go to the ... to save or withdraw money.", options: ["bank", "hospital", "library", "bakery"], ans: 0 },
+      { q: "Doctors and nurses work at the ... to treat sick people.", options: ["hospital", "post office", "market", "school"], ans: 0 },
+      { q: "Read the direction: \"Walk straight ahead on Jalan Mawar. At the T-junction, turn right. The post office is on your left.\" How do you get to the post office at the T-junction?", options: ["Turn right", "Turn left", "Go back", "Stop walking"], ans: 0 },
+      { q: "Look at the map clue: \"The bakery is across from the park.\" What does \"across from\" mean?", options: ["Opposite", "Behind", "Inside", "Under"], ans: 0 },
+      { q: "Budi wants to borrow some storybooks and read quietly. Which place in the neighborhood should he visit?", options: ["Library", "Police station", "Gas station", "Bus stop"], ans: 0 },
+      { q: "Read the direction carefully: \"Start from the school gate. Go straight past the mosque, then turn left at the crossroads. Walk ten meters, and you will see Bara's house next to the mini-market.\" Where is Bara's house located?", options: ["Next to the mini-market", "Before the mosque", "Inside the school gate", "Behind the crossroads"], ans: 0 },
+      { q: "The mosque is ... the school and the bank.", options: ["between", "in", "on", "under"], ans: 0 },
+      { q: "Look at the neighborhood description: \"There is a big playground ... front of my house.\" Which preposition completes the sentence?", options: ["in", "on", "at", "by"], ans: 0 },
+      { q: "Complete the sentence: \"The police station is located ... Jalan Ahmad Yani.\"", options: ["on", "under", "between", "into"], ans: 0 },
+      { q: "Read the description: \"The garden is behind the library.\" Where is the library compared to the garden?", options: ["The library is in front of the garden.", "The library is inside the garden.", "The library is under the garden.", "The library is above the garden."], ans: 0 },
+      { q: "Complete the description of a neighborhood: \"My house is ... to the bakery, so I can smell fresh bread every morning.\"", options: ["next", "across", "between", "behind"], ans: 0 },
+      { q: "Look at the map statement: \"The bus stop is at the corner of Jalan Melati and Jalan Anggrek.\" Which preposition phrase shows the exact position of the bus stop?", options: ["at the corner of", "inside the box", "under the bridge", "behind the wall"], ans: 0 }
+    ]
+  },
+
+  banjar5: {
+    title: "Latihan Soal Budaya dan Bahasa Banjar — Kelas V",
+    questions: [
+      { q: "Datu Kalampaian diranakakan di desa nang bangaran ....", options: ["Lok Gabang (Astambul)", "Dalam Pagar", "Gambut", "Aluh-aluh"], ans: 0 },
+      { q: "Ngaran asli tikas halus Datu Kalampaian adalah ....", options: ["Muhammad Arsyad", "Muhammad Seman", "Abdurrahman", "Sulaiman"], ans: 0 },
+      { q: "Ngaran asli Sultan Suriansyah sabalum masuk Islam adalah ....", options: ["Pangeran Samudera", "Pangeran Antasari", "Pangeran Hidayatullah", "Pangeran Tamjidillah"], ans: 0 },
+      { q: "Makam Datu Kalampaian baandak di Desa Kalampaian, Kecamatan ....", options: ["Astambul", "Gambut", "Aluh-aluh", "Martapura"], ans: 0 },
+      { q: "Acara adat Banjar <i>baaruah</i> sabujurnya adalah gawian maadakan ....", options: ["doa salamatan gasan urang maninggal", "pesta kawinan warga", "lomba balogo", "bapameran wadai"], ans: 0 },
+      { q: "Kitab fiqih karangan Datu Kalampaian nang paling dipinandui adalah ....", options: ["Sabilal Muhtadin", "Alfiyah", "Perukunan", "Safinatun Najah"], ans: 0 },
+      { q: "Pasar Terapung nang paling dipinandui di Kalimantan Selatan baandak di ....", options: ["Kuin wan Lok Baintan", "Martapura", "Pelaihari", "Rantau"], ans: 0 },
+      { q: "Urang nang bajualan di Pasar Terapung baingku di atas ....", options: ["jukung", "sapeda", "panggung kayu", "mobil pikap"], ans: 0 },
+      { q: "Sultan Suriansyah adalah raja pamulaan di Kesultanan ....", options: ["Banjar", "Kutai", "Demak", "Banten"], ans: 0 },
+      { q: "Ulama utusan Kerajaan Demak nang maislamakan Sultan Suriansyah adalah ....", options: ["Khatib Dayyan", "Datu Kalampaian", "Datu Sanggul", "Guru Sekumpul"], ans: 0 },
+      { q: "Kata 'jukung' dalam bahasa Banjar baarti ....", options: ["parahu", "mobil", "sapeda", "rumah"], ans: 0 },
+      { q: "Pambacaan tahlil wan doa dalam acara <i>baaruah</i> biasanya dipimpin ulih ....", options: ["alim ulama atau guru ngaji", "padagang pasar", "ketua RT biasa", "kakanakan sakolah"], ans: 0 },
+      { q: "Gasan maadakan acara <i>baaruah</i>, tuan rumah maingku cara ....", options: ["basaru atau maundang jiran", "badiam saikung di rumah", "masuk ka hutan", "turun ka sungai"], ans: 0 },
+      { q: "Sultan Suriansyah dibantu ulih Kerajaan ... gasan maluasakan agama Islam.", options: ["Demak", "Majapahit", "Sriwijaya", "Kutai"], ans: 0 },
+      { q: "Gelar 'Datu' gasan Datu Kalampaian baarti ....", options: ["kahurmatan gasan ulama basar", "raja karajaan", "guru main silat", "padagang ganal"], ans: 0 },
+      { q: "Amun ikam handak malihat padagang bajualan di atas jukung wayah subuh, ikam tulak ka ....", options: ["Pasar Terapung", "Pasar Sudimampir", "Terminal Ganal", "Komplek Perumahan"], ans: 0 },
+      { q: "Amun kuitan maadakan <i>baaruah</i> di rumah, sikap kakanakan nang bujur adalah ....", options: ["manulungi manyurung hidangan tamu", "baluncat di higa urang badoa", "tulak bamain ka sungai", "maliat haja kada baumpat"], ans: 0 },
+      { q: "Imbah masuk Islam, Pangeran Samudera baganti ngaran manjadi ....", options: ["Sultan Suriansyah", "Sultan Adam", "Sultan Hidayatullah", "Sultan Tahmidillah"], ans: 0 },
+      { q: "Gasan mambaca sajarah kadatangan Islam di Banjar, kita kawa mambaca kitab ....", options: ["Hikayat Banjar", "Hikayat Si Pitung", "Hikayat Malin Kundang", "Hikayat Sangkuriang"], ans: 0 },
+      { q: "Datu Kalampaian manuntut ilmu agama di Tanah Suci, yaitu di kota ....", options: ["Makkah wan Madinah", "Jakarta wan Bogor", "Surabaya wan Bali", "Palembang wan Medan"], ans: 0 },
+      { q: "Pakakas utama padagang di Pasar Terapung gasan mamuat dagangan disambat ....", options: ["jukung wan kelotok", "isung-isung kayu", "tas plastik ganal", "karanjang wasi"], ans: 0 },
+      { q: "Susunan gawian nang bujur dalam acara <i>baaruah</i> urang Banjar adalah ....", options: ["mambaca Yasin wan tahlil, badoa, lalu makan", "makan dahulu, lalu bulik", "banyanyi basama, lalu badoa", "balomba jukung, lalu badoa"], ans: 0 },
+      { q: "Amun diundang jiran ka acara <i>baaruah</i>, sikap kita nang bujur adalah ....", options: ["datang maumpati tahlil wan doa", "kada handak datang", "bakurung di kamar", "tulak main bola"], ans: 0 },
+      { q: "Kagiatan batukar barang lawan barang (barter) di Pasar Terapung disambat ....", options: ["bahurup", "bahual", "baolahraga", "baguring"], ans: 0 },
+      { q: "Ngaran kitab karangan Datu Kalampaian nang dijadiakan ngaran Masjid Raya di Banjarmasin adalah ....", options: ["Masjid Sabilal Muhtadin", "Masjid Jami", "Masjid Al-Jihad", "Masjid Suriansyah"], ans: 0 },
+      { q: "Salain mandoakan aruah kaluarga, acara <i>baaruah</i> jua bamanfaat gasan ....", options: ["maarakatakan tali silaturahmi", "mamamerakan kasugihan", "mahamburkan duit balanja", "mauyuhi urang kampung"], ans: 0 },
+      { q: "Kalu jukung bagoyang kana galombang sungai, tindakan padagang supaya kada tarbalik adalah ....", options: ["manahan dayung wan manyaimbangakan awak", "tajun ka sungai", "badiri sambil baluncat", "malapasakan dayung"], ans: 0 },
+      { q: "Amun baziarah ka makam Datu Kalampaian di Astambul, sikap nang musti dijaga adalah ....", options: ["sopan, tanang, wan mambaca doa", "bakuriak sambil bamain", "mambuang sampah sambarangan", "mangganggu urang mangaji"], ans: 0 },
+      { q: "Barang dagangan nang rancak dijual acil-acil di Pasar Terapung Lok Baintan adalah ....", options: ["sayur, buah, wan wadai Banjar", "sapeda mutur wan mobil", "lamari wasi wan tilam", "komputer wan tilipun"], ans: 0 },
+      { q: "Wadai khas Banjar nang rancak disurung wayah acara <i>baaruah</i> adalah ....", options: ["apam, bingka, wan lakatan", "pizza wan burger", "spageti wan roti bakar", "kue tart ulang tahun"], ans: 0 },
+      { q: "Gasan malindungi kapala matan panas matahari, acil-acil Pasar Terapung mamakai ....", options: ["tanggui", "helm", "kupiah haji", "mahkota"], ans: 0 },
+      { q: "Wayah Datu Kalampaian bulik matan Tanah Suci, sidin disambut Raja Banjar nang bangaran ....", options: ["Sultan Tahmidullah II", "Pangeran Antasari", "Sultan Suriansyah", "Sultan Adam"], ans: 0 },
+      { q: "Paninggalan sajarah Sultan Suriansyah di Kuin Utara Banjarmasin adalah ....", options: ["Masjid wan Komplek Makam Sultan Suriansyah", "Candi Agung Amuntai", "Benteng Oranje", "Tugu Nol Kilometer"], ans: 0 },
+      { q: "Sifat baik Datu Kalampaian nang patut ditiru kakanakan sakolah adalah ....", options: ["rajin balajar wan hormat lawan guru", "suka bacakut lawan kawan", "malas mambaca buku", "kada handak ka sakolah"], ans: 0 },
+      { q: "Cara batakun harga wadai nang sopan dalam bahasa Banjar di Pasar Terapung adalah ....", options: ["\"Cil, barapaan haraga wadai ngini sabuting?\"", "\"Hoi, barapa ngini!\"", "\"Julung wadahku lakasi!\"", "\"Larang banar jualan ikam!\""], ans: 0 },
+      { q: "Kanapa Pasar Terapung di Kalimantan Selatan manjadi ikon wisata budaya nang unik di Indonesia?", options: ["Karena tradisi bajualan di atas jukung mancarminakan budaya sungai urang Banjar", "Karena baandak di dalam mall modern", "Karena samua barang kada mamakai duit", "Karena padagangnya matan luar negeri"], ans: 0 },
+      { q: "Parhatiakan parnyataan ngini:<br>1. Mambuka pangajian di Dalam Pagar.<br>2. Manulis Kitab Sabilal Muhtadin.<br>3. Manjadi raja pamulaan Kesultanan Banjar.<br>4. Manuntun masyarakat taat baibadah.<br>Parnyataan nang mambuktiakan peran Datu Kalampaian adalah ....", options: ["1, 2, wan 4", "1, 3, wan 4", "2, 3, wan 4", "1, 2, wan 3"], ans: 0 },
+      { q: "Amun warga di pinggir sungai maadakan <i>baaruah</i> wayah banyu pasang dalam, langkah gotong-royong supaya acara tatap lancar adalah ....", options: ["warga datang mamakai jukung", "warga kada datang sama sekali", "acara dibatalakan salawasnya", "warga pindah ka kota lain"], ans: 0 },
+      { q: "Pangaruh paling basar masuknya Islam ulih Sultan Suriansyah gasan kahidupan urang Banjar adalah ....", options: ["kahidupan masyarakat baatur badasarakan nilai Islam wan adat basandi syarak", "urang Banjar kada bulih bausaha di sungai", "bahasa Banjar diganti bahasa asing", "samua upacara adat dihapusakan"], ans: 0 },
+      { q: "Kanapa kakanakan SD parlu balajar bahasa wan budaya Banjar kaya <i>baaruah</i> lawan Pasar Terapung?", options: ["Gasan malastarikan warisan budaya supaya jati diri urang Banjar kada punah", "Supaya nilai rapot tinggi haja", "Supaya kada balajar bahasa Indonesia lagi", "Supaya bisa manyombongakan diri"], ans: 0 }
+    ]
+  },
+
+  nahwu5: {
+    title: "Latihan Soal Nahwu Sharaf — Kelas V",
+    questions: [
+      { q: "Lafal yang tepat untuk melengkapi matan Jurmiyah <span class='arab'>... يُعْرَفُ بِقَدْ وَالسِّيْنِ وَسَوْفَ وَتَاءِ التَّأْنِيْثِ السَّاكِنَةِ</span> adalah ....", options: ["<span class='arab-opt'>وَالْفِعْلُ</span>", "<span class='arab-opt'>وَالْإِسْمُ</span>", "<span class='arab-opt'>وَالْحَرْفُ</span>", "<span class='arab-opt'>وَالْخَفْضُ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْفِعْلُ ... بِقَدْ وَالسِّيْنِ وَسَوْفَ وَتَاءِ التَّأْنِيْثِ السَّاكِنَةِ</span> adalah ....", options: ["<span class='arab-opt'>يُعْرَفُ</span>", "<span class='arab-opt'>تَغْيِيْرُ</span>", "<span class='arab-opt'>يَصْلُحُ</span>", "<span class='arab-opt'>يَتَّصِلُ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْفِعْلُ يُعْرَفُ ... وَالسِّيْنِ وَسَوْفَ وَتَاءِ التَّأْنِيْثِ السَّاكِنَةِ</span> adalah ....", options: ["<span class='arab-opt'>بِقَدْ</span>", "<span class='arab-opt'>بِالْخَفْضِ</span>", "<span class='arab-opt'>بِآخِرِهِ</span>", "<span class='arab-opt'>بِالْوَضْعِ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْفِعْلُ يُعْرَفُ بِقَدْ ... وَسَوْفَ وَتَاءِ التَّأْنِيْثِ السَّاكِنَةِ</span> adalah ....", options: ["<span class='arab-opt'>وَالسِّيْنِ</span>", "<span class='arab-opt'>وَالْإِسْمُ</span>", "<span class='arab-opt'>وَالْحَرْفُ</span>", "<span class='arab-opt'>وَالْخَفْضُ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْفِعْلُ يُعْرَفُ بِقَدْ وَالسِّيْنِ وَسَوْفَ ... السَّاكِنَةِ</span> adalah ....", options: ["<span class='arab-opt'>وَتَاءِ التَّأْنِيْثِ</span>", "<span class='arab-opt'>وَالْإِسْمُ</span>", "<span class='arab-opt'>وَالْحَرْفُ</span>", "<span class='arab-opt'>وَالْخَفْضُ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>... مَا لَا يَصْلُحُ مَعَهُ دَلِيْلُ الْإِسْمِ وَلَا دَلِيْلُ الْفِعْلِ</span> adalah ....", options: ["<span class='arab-opt'>وَالْحَرْفُ</span>", "<span class='arab-opt'>وَالسِّيْنِ</span>", "<span class='arab-opt'>وَالْإِسْمُ</span>", "<span class='arab-opt'>وَالْخَفْضُ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْحَرْفُ ... يَصْلُحُ مَعَهُ دَلِيْلُ الْإِسْمِ وَلَا دَلِيْلُ الْفِعْلِ</span> adalah ....", options: ["<span class='arab-opt'>مَا لَا</span>", "<span class='arab-opt'>مَا كَانَ</span>", "<span class='arab-opt'>مَا أَنَا</span>", "<span class='arab-opt'>مَا بَانَ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْحَرْفُ مَا لَا ... مَعَهُ دَلِيْلُ الْإِسْمِ وَلَا دَلِيْلُ الْفِعْلِ</span> adalah ....", options: ["<span class='arab-opt'>يَصْلُحُ</span>", "<span class='arab-opt'>تَغْيِيْرُ</span>", "<span class='arab-opt'>يَتَّصِلُ</span>", "<span class='arab-opt'>يُعْرَفُ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْحَرْفُ مَا لَا يَصْلُحُ مَعَهُ دَلِيْلُ ... وَلَا دَلِيْلُ الْفِعْلِ</span> adalah ....", options: ["<span class='arab-opt'>الْإِسْمِ</span>", "<span class='arab-opt'>الْحَرْفِ</span>", "<span class='arab-opt'>الْفِعْلِ</span>", "<span class='arab-opt'>الْكَلَامِ</span>"], ans: 0 },
+      { q: "Lafal yang tepat untuk melengkapi matan <span class='arab'>وَالْحَرْفُ مَا لَا يَصْلُحُ مَعَهُ دَلِيْلُ الْإِسْمِ وَلَا دَلِيْلُ ...</span> adalah ....", options: ["<span class='arab-opt'>الْفِعْلِ</span>", "<span class='arab-opt'>الْحَرْفِ</span>", "<span class='arab-opt'>الْإِسْمِ</span>", "<span class='arab-opt'>الْكَلَامِ</span>"], ans: 0 },
+      { q: "\"Dan fi'il dikenal orang dengan qad, dan sin, dan saufa, serta ta' ta'nits sakinah (ta' muannats yang mati)\", ini terjemah dari matan Jurmiyah yang menunjukkan tanda-tanda ....", options: ["fi'il", "isim", "huruf", "kalam"], ans: 0 },
+      { q: "Fi'il dalam bahasa Indonesia dikenal sebagai ....", options: ["kata kerja", "kata benda", "kata-kata", "nama orang"], ans: 0 },
+      { q: "Kata yang menunjukkan arti pekerjaan atau peristiwa yang terjadi pada suatu masa atau waktu tertentu adalah ....", options: ["pengertian fi'il", "pengertian isim", "pengertian huruf", "pengertian kalam"], ans: 0 },
+      { q: "Kalimat yang menunjukkan makna bagi dirinya beserta dengan masa, baik masa lampau, sekarang, maupun akan datang adalah pengertian dari ....", options: ["fi'il", "isim", "huruf", "kalam"], ans: 0 },
+      { q: "Ada berapa tanda-tanda fi'il menurut matan Jurmiyah?", options: ["Empat", "Tiga", "Dua", "Lima"], ans: 0 },
+      { q: "Tanda-tanda fi'il yang nomor satu adalah ....", options: ["qad", "sin", "saufa", "ta' ta'nits sakinah"], ans: 0 },
+      { q: "Tanda-tanda fi'il yang nomor dua adalah ....", options: ["sin", "qad", "saufa", "ta' ta'nits sakinah"], ans: 0 },
+      { q: "Tanda-tanda fi'il yang nomor tiga adalah ....", options: ["saufa", "qad", "sin", "ta' ta'nits sakinah"], ans: 0 },
+      { q: "Tanda-tanda fi'il yang nomor empat adalah ....", options: ["ta' ta'nits sakinah", "sin", "qad", "saufa"], ans: 0 },
+      { q: "Kalimat tanda-tanda fi'il yang bisa masuk kepada fi'il madhi dan fi'il mudhari adalah kalimat ....", options: ["qad", "sin", "saufa", "ta' ta'nits sakinah"], ans: 0 },
+      { q: "Kalimat Sin dan Saufa hanya tertentu masuk kepada ... saja.", options: ["fi'il mudhari", "fi'il madhi", "fi'il amar", "fi'il nahi"], ans: 0 },
+      { q: "Fi'il terbagi menjadi ... macam.", options: ["3", "2", "6", "5"], ans: 0 },
+      { q: "Urutan macam-macam fi'il yang pertama adalah ....", options: ["fi'il madhi", "fi'il nahi", "fi'il amar", "fi'il mudhari"], ans: 0 },
+      { q: "Urutan macam-macam fi'il yang kedua adalah ....", options: ["fi'il mudhari", "fi'il nahi", "fi'il amar", "fi'il madhi"], ans: 0 },
+      { q: "Urutan macam-macam fi'il yang ketiga adalah ....", options: ["fi'il amar", "fi'il nahi", "fi'il mudhari", "fi'il madhi"], ans: 0 },
+      { q: "Kata kerja yang menunjukkan pekerjaan atau peristiwa yang telah terjadi di masa lampau adalah pengertian dari ....", options: ["fi'il madhi", "fi'il nahi", "fi'il mudhari", "fi'il amar"], ans: 0 },
+      { q: "Kalimat yang bermakna menunjukkan masa lampau disebut ....", options: ["fi'il madhi", "fi'il nahi", "fi'il mudhari", "fi'il amar"], ans: 0 },
+      { q: "Kata kerja yang menunjukkan pekerjaan atau peristiwa yang sedang atau akan terjadi (sekarang dan masa depan) adalah pengertian dari ....", options: ["fi'il mudhari", "fi'il nahi", "fi'il amar", "fi'il madhi"], ans: 0 },
+      { q: "Kalimat yang bermakna menunjukkan sedang terjadi atau akan terjadi disebut ....", options: ["fi'il mudhari", "fi'il nahi", "fi'il amar", "fi'il madhi"], ans: 0 },
+      { q: "Kata kerja perintah atau permintaan untuk melakukan sesuatu di masa depan disebut ....", options: ["fi'il amar", "fi'il mudhari", "fi'il madhi", "fi'il nahi"], ans: 0 },
+      { q: "Contoh <span class='arab'>قَدْ قَامَ</span>, kalimat <i>qama</i> adalah kalimat ....", options: ["fi'il madhi", "fi'il amar", "fi'il mudhari", "fi'il nahi"], ans: 0 },
+      { q: "Contoh <span class='arab'>يَقُوْمُ</span>, kalimat <i>yaquumu</i> adalah kalimat ....", options: ["fi'il mudhari", "fi'il madhi", "fi'il amar", "fi'il nahi"], ans: 0 },
+      { q: "Pada kalimat <span class='arab'>قَدْ قَامَ</span>, kata <i>qad</i> termasuk tanda-tanda bagi ....", options: ["fi'il", "isim", "huruf", "kalam"], ans: 0 },
+      { q: "Contoh <span class='arab'>سَيَقُوْلُ</span>, kalimat <i>yaquulu</i> adalah kalimat ....", options: ["fi'il mudhari", "fi'il amar", "fi'il madhi", "fi'il nahi"], ans: 0 },
+      { q: "Pada kalimat <span class='arab'>سَيَقُوْلُ</span>, huruf <i>sin</i> termasuk tanda-tanda bagi ....", options: ["fi'il", "isim", "kalam", "huruf"], ans: 0 },
+      { q: "Contoh <span class='arab'>سَوْفَ تَعْلَمُوْنَ</span>, kalimat <i>ta'lamun</i> adalah kalimat ....", options: ["fi'il mudhari", "fi'il nahi", "fi'il madhi", "fi'il amar"], ans: 0 },
+      { q: "Pada contoh <span class='arab'>سَوْفَ تَعْلَمُوْنَ</span>, kalimat <i>saufa</i> termasuk tanda-tanda bagi ....", options: ["fi'il", "isim", "kalam", "huruf"], ans: 0 },
+      { q: "Pada contoh <span class='arab'>ضَرَبَتْ</span>, huruf <i>ta'</i> di akhir kalimat ini disebut huruf ta' ....", options: ["ta'nits sakinah", "marbuthah", "jukung", "muannats mutaharrikah"], ans: 0 },
+      { q: "Huruf <i>ta' ta'nits sakinah</i> biasanya hanya terletak di tasrifan ... saja.", options: ["fi'il madhi", "fi'il mudhari", "fi'il amar", "fi'il nahi"], ans: 0 },
+      { q: "<i>Ta' ta'nits sakinah</i> khusus menjadi alamat bagi ... saja.", options: ["fi'il madhi", "fi'il mudhari", "fi'il nahi", "fi'il amar"], ans: 0 }
+    ]
+  }
+};
+
+let currentKey = 'seni5';
+let renderedQuestions = [];
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function selectQuiz(key, btnEl) {
+  currentKey = key;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btnEl.classList.add('active');
+  renderQuiz();
+}
+
+function reshuffleCurrent() {
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const data = quizDatabase[currentKey];
+  document.getElementById('quizTitle').textContent = data.title;
+  document.getElementById('quizSubtitle').textContent = `Jumlah: ${data.questions.length} Soal Pilihan Ganda • Urutan Soal & Opsi Diacak`;
+  document.getElementById('resultBox').style.display = 'none';
+
+  renderedQuestions = shuffleArray(data.questions).map((item) => {
+    const mappedOptions = item.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === item.ans
+    }));
+    return {
+      q: item.q,
+      options: shuffleArray(mappedOptions)
+    };
+  });
+
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+
+  const letters = ['A', 'B', 'C', 'D'];
+
+  renderedQuestions.forEach((item, qIndex) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${qIndex}`;
+
+    let optionsHTML = '<div class="options">';
+    item.options.forEach((opt, optIdx) => {
+      optionsHTML += `
+        <label class="option-label" id="opt-${qIndex}-${optIdx}">
+          <input type="radio" name="q_${qIndex}" value="${optIdx}" />
+          <span><strong>${letters[optIdx]}.</strong> ${opt.text}</span>
+        </label>
+      `;
+    });
+    optionsHTML += '</div>';
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">${qIndex + 1}</span>
+        <div>${item.q}</div>
+      </div>
+      ${optionsHTML}
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function gradeQuiz() {
+  let correctCount = 0;
+  const total = renderedQuestions.length;
+
+  renderedQuestions.forEach((item, qIndex) => {
+    const selected = document.querySelector(`input[name="q_${qIndex}"]:checked`);
+    const selectedVal = selected ? parseInt(selected.value, 10) : -1;
+
+    item.options.forEach((opt, optIdx) => {
+      const labelEl = document.getElementById(`opt-${qIndex}-${optIdx}`);
+      labelEl.classList.remove('correct-ans', 'wrong-ans');
+      const inputEl = labelEl.querySelector('input');
+      inputEl.disabled = true;
+
+      if (opt.isCorrect) {
+        labelEl.classList.add('correct-ans');
+      } else if (optIdx === selectedVal && !opt.isCorrect) {
+        labelEl.classList.add('wrong-ans');
+      }
+    });
+
+    if (selectedVal !== -1 && item.options[selectedVal].isCorrect) {
+      correctCount++;
+    }
+  });
+
+  const score = Math.round((correctCount / total) * 100);
+  document.getElementById('resultStudentTag').textContent = `👤 ${studentName} • ${quizDatabase[currentKey].title}`;
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('scoreText').textContent = score >= 75 ? "🎉 Luar Biasa! Lulus KKM" : "💪 Tetap Semangat Belajar!";
+  document.getElementById('scoreDetail').textContent = `Benar: ${correctCount} dari ${total} soal`;
+  document.getElementById('resultBox').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
